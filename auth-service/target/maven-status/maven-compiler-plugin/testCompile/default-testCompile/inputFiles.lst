@@ -1,0 +1,12 @@
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\AuthServiceApplicationTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\config\RestTemplateConfigTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\config\SecurityConfigTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\controller\AuthControllerTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\dto\AuthResponseTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\dto\LoginRequestTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\dto\RegisterRequestTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\dto\UserProfileSyncRequestTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\entity\AuthUserTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\repository\AuthUserRepositoryTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\security\JwtServiceTest.java
+C:\Users\HP\eclipse-workspace\RentEase1\auth-service\src\test\java\com\rentease\auth\service\AuthServiceTest.java

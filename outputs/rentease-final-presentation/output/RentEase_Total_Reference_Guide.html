@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RentEase Total Reference Guide</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #5f6f6b;
+      --line: #dce7e3;
+      --paper: #fbfcfa;
+      --soft: #edf5f2;
+      --blue: #1d6b8c;
+      --teal: #0f766e;
+      --gold: #ad770e;
+      --red: #b44834;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 34px 28px 64px; }
+    h1 { font-size: 42px; line-height: 1.05; margin: 0 0 10px; }
+    h2 { font-size: 25px; margin: 34px 0 12px; border-top: 2px solid var(--line); padding-top: 18px; }
+    h3 { font-size: 18px; margin: 24px 0 8px; color: var(--blue); }
+    p { margin: 8px 0; }
+    .subtitle { color: var(--muted); font-size: 17px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+      margin: 4px 6px 4px 0;
+    }
+    .callout {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+    }
+    .question {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+    .q { font-weight: 800; color: var(--blue); }
+    .a { margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; background: #fff; }
+    th, td { border: 1px solid var(--line); padding: 9px 10px; vertical-align: top; }
+    th { background: var(--soft); text-align: left; }
+    code, pre {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      background: #f2f6f4;
+      border: 1px solid #dbe6e2;
+      border-radius: 5px;
+    }
+    code { padding: 1px 5px; }
+    pre { padding: 12px; overflow: auto; white-space: pre-wrap; }
+    ul { margin: 8px 0 14px 22px; padding: 0; }
+    li { margin: 4px 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .print-note { color: var(--red); font-weight: 700; }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 18mm 14mm; }
+      h2 { page-break-after: avoid; }
+      table, .question, .callout { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>RentEase Total Reference Guide</h1>
+  <p class="subtitle">Printable viva, presentation, and ChatGPT reference for the RentEase full-stack microservices project.</p>
+  <p>
+    <span class="badge">Spring Boot</span>
+    <span class="badge">React</span>
+    <span class="badge">Microservices</span>
+    <span class="badge">JWT</span>
+    <span class="badge">Swagger/OpenAPI</span>
+    <span class="badge">MySQL</span>
+  </p>
+
+  <div class="callout">
+    <strong>Best one-line project answer:</strong>
+    RentEase is a full-stack property rental platform built with React frontend and Spring Boot microservices, where tenants search and book properties, owners manage listings and booking requests, admins monitor the platform, and the system handles JWT security, payment flow, chat, notifications, service discovery, API gateway routing, testing, and Swagger documentation.
+  </div>
+
+  <h2>How To Use This Guide</h2>
+  <ul>
+    <li>Open this HTML in a browser and press <strong>Ctrl + P</strong> to print or save as PDF.</li>
+    <li>Before presentation, read the “Important Lines To Say” and “Questions They May Ask” sections.</li>
+    <li>If a teacher asks about code, use the layer pattern: frontend UI, API wrapper, gateway, controller, service, repository, entity, DTO, configuration.</li>
+    <li>If you want ChatGPT to help during preparation, paste the prompt below along with this guide.</li>
+  </ul>
+
+  <h2>Prompt To Give ChatGPT</h2>
+  <pre>Act as my project viva preparation assistant. My project is RentEase, a full-stack property rental platform built with React frontend and Spring Boot microservices. Use this reference guide to answer any examiner question in simple presentation language. If I ask about any file, explain its purpose, important methods, why it exists, and how it connects to other services. Keep answers short, confident, and suitable for a student presentation.</pre>
+
+  <h2>Important File Locations</h2>
+  <table>
+    <tr><th>Artifact</th><th>Location</th><th>Use</th></tr>
+    <tr><td>Updated PPT</td><td><code>C:\Users\HP\eclipse-workspace\RentEase1\outputs\rentease-final-presentation\output\RentEase_Project_Presentation_With_Frontend.pptx</code></td><td>Main presentation deck with frontend slide.</td></tr>
+    <tr><td>Swagger/OpenAPI</td><td><code>C:\Users\HP\eclipse-workspace\RentEase1\outputs\rentease-final-presentation\output\rentease-openapi.yaml</code></td><td>API documentation to open in Swagger Editor.</td></tr>
+    <tr><td>Frontend app</td><td><code>C:\Users\HP\eclipse-workspace\RentEase1\outputs\rentease-react-app</code></td><td>React + Vite frontend source.</td></tr>
+    <tr><td>Backend root</td><td><code>C:\Users\HP\eclipse-workspace\RentEase1</code></td><td>Spring Boot microservices workspace.</td></tr>
+  </table>
+
+  <h2>Architecture In Simple Words</h2>
+  <p>Frontend sends requests to the API Gateway on port <code>8080</code>. The gateway validates JWT for protected routes and forwards requests to the correct microservice. Each microservice has controller, service, repository/entity/DTO layers. Eureka service registry helps services discover each other. MySQL stores service data. Notifications and payments complete the rental workflow.</p>
+  <p><strong>Flow:</strong> React UI -> API Gateway -> Microservice Controller -> Service Logic -> Repository/Database -> Response -> UI.</p>
+
+  <h2>Folder Guide</h2>
+  <table>
+    <tr><th>Folder</th><th>What It Contains</th><th>How To Explain</th></tr>
+    <tr><td><code>service-registry</code></td><td>Eureka Server.</td><td>It is the discovery server where services register themselves.</td></tr>
+    <tr><td><code>gateway-service</code></td><td>Spring Cloud Gateway, JWT filter, route validator, static frontend build.</td><td>It is the single entry point for frontend requests and routes them to backend services.</td></tr>
+    <tr><td><code>api-gateway</code></td><td>Another gateway module with similar JWT routing code and tests.</td><td>It contains gateway validation/filter code; the active documented gateway route pattern is same: auth, users, properties, bookings, payments, notifications.</td></tr>
+    <tr><td><code>auth-service</code></td><td>Authentication, registration, JWT, password reset, profile sync.</td><td>It manages identity and login security.</td></tr>
+    <tr><td><code>user-service</code></td><td>User profile APIs and database.</td><td>It separates profile data from authentication credentials.</td></tr>
+    <tr><td><code>property-service</code></td><td>Property listing, search, owner management, booking status update.</td><td>It manages rental inventory.</td></tr>
+    <tr><td><code>booking-service</code></td><td>Booking, availability, owner approvals, calendar, chat.</td><td>It manages the rental transaction between tenant and owner.</td></tr>
+    <tr><td><code>payment-service</code></td><td>Payments, payment status, simulation, Stripe/Razorpay structure, reminders.</td><td>It tracks rent payments for bookings.</td></tr>
+    <tr><td><code>notification-service</code></td><td>Notification storage, email sending, notification streams.</td><td>It sends and records alerts for important actions.</td></tr>
+    <tr><td><code>outputs/rentease-react-app</code></td><td>React frontend source and tests.</td><td>It is the user interface for tenant, owner, and admin workflows.</td></tr>
+    <tr><td><code>outputs/rentease-final-presentation</code></td><td>PPT, Swagger, diagrams, guide.</td><td>It contains presentation deliverables.</td></tr>
+    <tr><td><code>target</code> folders</td><td>Generated Java build outputs.</td><td>Generated by Maven; not manually edited.</td></tr>
+    <tr><td><code>node_modules</code> folders</td><td>Downloaded JavaScript packages.</td><td>Generated dependency folder; not explained in viva unless asked.</td></tr>
+  </table>
+
+  <h2>Backend Layer Pattern</h2>
+  <table>
+    <tr><th>Layer</th><th>Meaning</th><th>Example Explanation</th></tr>
+    <tr><td>Application class</td><td>Starts Spring Boot app.</td><td><code>*Application.java</code> contains <code>main()</code> and launches that service.</td></tr>
+    <tr><td>Controller</td><td>Receives HTTP requests.</td><td><code>@RestController</code> classes expose APIs like login, create property, create booking.</td></tr>
+    <tr><td>Service</td><td>Business logic.</td><td>Checks permissions, validates data, updates records, sends notifications.</td></tr>
+    <tr><td>Repository</td><td>Database access.</td><td>Extends Spring Data repository and provides methods like <code>findByEmail</code>.</td></tr>
+    <tr><td>Entity</td><td>Database table model.</td><td>Fields become table columns, like <code>Booking</code>, <code>Payment</code>, <code>Property</code>.</td></tr>
+    <tr><td>DTO</td><td>Request/response data object.</td><td>Keeps API data separate from database entity.</td></tr>
+    <tr><td>Client</td><td>Inter-service API caller.</td><td>Booking calls property/user/notification service using client classes.</td></tr>
+    <tr><td>Config</td><td>Spring configuration.</td><td>Security, RestTemplate, WebSocket, scheduling setup.</td></tr>
+    <tr><td>Test</td><td>Verifies code behavior.</td><td>Tests cover controllers, services, DTOs, entities, repositories, gateway utilities.</td></tr>
+  </table>
+
+  <h2>Frontend File Guide</h2>
+  <table>
+    <tr><th>File</th><th>What It Does</th><th>Important Line To Say</th></tr>
+    <tr><td><code>src/App.jsx</code></td><td>Main React component. Holds session, role, active view, forms, properties, bookings, payments, chat, notifications, loading, errors, and renders tenant/owner/admin screens.</td><td>The frontend is role-based and changes UI based on tenant, owner, or admin.</td></tr>
+    <tr><td><code>src/api.js</code></td><td>Central API wrapper. Adds JWT and identity headers, sends fetch requests, handles session storage, formats friendly errors.</td><td>All backend communication is centralized in <code>api.js</code>.</td></tr>
+    <tr><td><code>src/styles.css</code></td><td>Dashboard design, forms, cards, buttons, chat, payment modal, notifications, responsive layout.</td><td>CSS makes the project look like a usable rental dashboard.</td></tr>
+    <tr><td><code>src/main.jsx</code></td><td>Mounts React app into the browser DOM.</td><td>This is the React entry point.</td></tr>
+    <tr><td><code>src/App.test.jsx</code></td><td>Tests that public auth page renders when no session exists.</td><td>Frontend rendering is tested.</td></tr>
+    <tr><td><code>src/api.test.js</code></td><td>Tests login, register, password reset, session storage, auth headers, property, booking, chat, payment, notification, admin APIs, and errors.</td><td>API tests confirm frontend calls correct backend endpoints.</td></tr>
+    <tr><td><code>src/setupTests.js</code></td><td>Loads Jest DOM helpers for frontend tests.</td><td>Supports readable UI assertions in tests.</td></tr>
+    <tr><td><code>package.json</code></td><td>Frontend dependencies and scripts: start/dev/build/test.</td><td>Defines React, Vite, Jest, and project commands.</td></tr>
+    <tr><td><code>vite.config.js</code></td><td>Vite development/build setup.</td><td>Used to run and build React app.</td></tr>
+    <tr><td><code>jest.config.cjs</code></td><td>Jest test configuration.</td><td>Configures frontend test environment.</td></tr>
+    <tr><td><code>babel.config.cjs</code></td><td>Babel config for React/Jest transpilation.</td><td>Lets tests understand JSX.</td></tr>
+    <tr><td><code>index.html</code></td><td>HTML shell where React app is loaded.</td><td>React renders inside this page.</td></tr>
+  </table>
+
+  <h2>Backend Service File Guide</h2>
+
+  <h3>Root Files</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>pom.xml</code></td><td>Parent Maven file. Defines Spring Boot version, Spring Cloud version, Java 17, JJWT version, and modules.</td></tr>
+    <tr><td><code>README.md</code></td><td>Project summary, tech stack, service ports, run order, and sample API flow.</td></tr>
+  </table>
+
+  <h3>Service Registry</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>ServiceRegistryApplication.java</code></td><td>Starts Eureka server for service discovery.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Runs on port 8761 and disables self-registration/fetch because this is the registry server.</td></tr>
+    <tr><td><code>ServiceRegistryApplicationTest.java</code></td><td>Verifies Spring application context loads.</td></tr>
+    <tr><td><code>pom.xml</code></td><td>Contains Eureka server dependency and build/test configuration.</td></tr>
+  </table>
+
+  <h3>Gateway Service / API Gateway</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>GatewayServiceApplication.java</code> / <code>ApiGatewayApplication.java</code></td><td>Starts gateway application.</td></tr>
+    <tr><td><code>RouteValidator.java</code></td><td>Identifies public routes like <code>/auth/**</code> and protected routes that require JWT.</td></tr>
+    <tr><td><code>JwtAuthenticationFilter.java</code></td><td>Reads JWT from Authorization header, validates token, and forwards identity headers to services.</td></tr>
+    <tr><td><code>JwtUtil.java</code></td><td>Parses and validates JWT token using secret key.</td></tr>
+    <tr><td><code>HomeController.java</code></td><td>Serves or redirects to frontend/static home experience in gateway service.</td></tr>
+    <tr><td><code>static/index.html</code>, <code>static/assets/*.js</code>, <code>static/assets/*.css</code></td><td>Built React frontend bundled into gateway static resources.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Defines port 8080, Eureka URL, JWT secret, and gateway routes for auth, users, properties, bookings, payments, notifications.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests gateway app, JWT utility, route validator, and authentication filter.</td></tr>
+    <tr><td><code>pom.xml</code></td><td>Gateway dependencies: Spring Cloud Gateway, Eureka client, load balancer, actuator, JJWT.</td></tr>
+  </table>
+
+  <h3>Auth Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>AuthServiceApplication.java</code></td><td>Starts auth microservice.</td></tr>
+    <tr><td><code>AuthController.java</code></td><td>Exposes <code>/auth/register</code>, <code>/auth/login</code>, <code>/auth/forgot-password</code>, <code>/auth/verify-reset-code</code>, <code>/auth/reset-password</code>.</td></tr>
+    <tr><td><code>AuthService.java</code></td><td>Registration, duplicate email check, admin signup block, BCrypt password hashing, profile sync retry, login, JWT generation, reset code, notifications.</td></tr>
+    <tr><td><code>JwtService.java</code></td><td>Generates JWT token for authenticated user.</td></tr>
+    <tr><td><code>SecurityConfig.java</code></td><td>Stateless security, permits auth routes, BCrypt password encoder.</td></tr>
+    <tr><td><code>RestTemplateConfig.java</code></td><td>Creates load-balanced RestTemplate for service-to-service calls.</td></tr>
+    <tr><td><code>NotificationClient.java</code></td><td>Calls notification service for signup, login, password reset alerts.</td></tr>
+    <tr><td><code>AuthUser.java</code></td><td>Entity for auth users: name, email, password, role, reset code, reset expiry.</td></tr>
+    <tr><td><code>AuthUserRepository.java</code></td><td>Database access for auth users, including email lookup/existence.</td></tr>
+    <tr><td><code>AuthResponse.java</code></td><td>Login/register response: userId, token, email, role, message.</td></tr>
+    <tr><td><code>LoginRequest.java</code>, <code>RegisterRequest.java</code></td><td>Request DTOs for login and registration.</td></tr>
+    <tr><td><code>ForgotPasswordRequest.java</code>, <code>VerifyResetCodeRequest.java</code>, <code>ResetPasswordRequest.java</code></td><td>Password reset request DTOs.</td></tr>
+    <tr><td><code>UserProfileSyncRequest.java</code></td><td>DTO used to sync auth user into user-service profile.</td></tr>
+    <tr><td><code>NotificationRequest.java</code></td><td>DTO sent to notification service.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8081, auth_db, JPA, Eureka, JWT secret/expiry, profile sync retry settings.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests auth config, controller, DTOs, entity, repository, JWT service, auth service.</td></tr>
+  </table>
+
+  <h3>User Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>UserServiceApplication.java</code></td><td>Starts user microservice.</td></tr>
+    <tr><td><code>UserController.java</code></td><td>User APIs: admin CRUD, <code>/users/me</code>, internal sync, internal lookup.</td></tr>
+    <tr><td><code>UserService.java</code></td><td>Admin role checks, profile creation/update/delete, self profile update, auth profile sync.</td></tr>
+    <tr><td><code>UserProfile.java</code></td><td>Entity for user profile: id, name, email, role.</td></tr>
+    <tr><td><code>UserRepository.java</code></td><td>Database access and email lookup for user profiles.</td></tr>
+    <tr><td><code>UserRequest.java</code>, <code>UserSelfUpdateRequest.java</code>, <code>UserSyncRequest.java</code>, <code>UserResponse.java</code></td><td>DTOs for admin user data, self update, sync, and response.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8082, user_db, JPA, Eureka.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests controller, DTOs, entity, repository, service, app context.</td></tr>
+  </table>
+
+  <h3>Property Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>PropertyServiceApplication.java</code></td><td>Starts property microservice.</td></tr>
+    <tr><td><code>PropertyController.java</code></td><td>Property APIs: create, search, my properties, internal availability lookup, booking status update, update, delete.</td></tr>
+    <tr><td><code>PropertyService.java</code></td><td>Owner/admin checks, search filters, image URL cleanup, ownership validation, property CRUD, booking status changes, notification publish.</td></tr>
+    <tr><td><code>PropertyStreamService.java</code></td><td>Publishes property update events for real-time style updates.</td></tr>
+    <tr><td><code>Property.java</code></td><td>Entity: title, location, price, imageUrl, ownerId, booked, currentBookingId, bookedByUserId.</td></tr>
+    <tr><td><code>PropertyRepository.java</code></td><td>Database access including owner and title lookup methods.</td></tr>
+    <tr><td><code>NotificationClient.java</code></td><td>Calls notification service when property is created.</td></tr>
+    <tr><td><code>RestTemplateConfig.java</code>, <code>WebSocketConfig.java</code></td><td>Configuration for service calls and streaming/websocket support.</td></tr>
+    <tr><td><code>PropertyRequest.java</code>, <code>PropertyResponse.java</code>, <code>PropertyAvailabilityResponse.java</code>, <code>PropertyBookingStatusUpdateRequest.java</code>, <code>NotificationRequest.java</code></td><td>DTOs for property CRUD, internal booking checks, status update, and notifications.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8083, property_db, JPA, Eureka.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests websocket config, controller, DTOs, entity, repository, service, stream service.</td></tr>
+  </table>
+
+  <h3>Booking Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>BookingServiceApplication.java</code></td><td>Starts booking microservice.</td></tr>
+    <tr><td><code>BookingController.java</code></td><td>Booking APIs: create, admin list, my bookings, owner bookings, availability, calendar, booking details, messages, status update, delete.</td></tr>
+    <tr><td><code>BookingService.java</code></td><td>Main booking logic: role checks, availability validation, owner/user resolution, booking CRUD, status updates, property booking refresh, notifications.</td></tr>
+    <tr><td><code>BookingChatService.java</code></td><td>Tenant-owner/admin booking chat access, message save, chat notification.</td></tr>
+    <tr><td><code>BookingStreamService.java</code></td><td>Publishes booking updates for real-time style updates.</td></tr>
+    <tr><td><code>Booking.java</code></td><td>Entity: userId, ownerId, propertyId, propertyTitle, date, status.</td></tr>
+    <tr><td><code>ChatMessage.java</code></td><td>Entity: bookingId, sender details, message, createdAt.</td></tr>
+    <tr><td><code>BookingRepository.java</code>, <code>ChatMessageRepository.java</code></td><td>Database access for bookings and chat messages.</td></tr>
+    <tr><td><code>PropertyClient.java</code>, <code>UserClient.java</code>, <code>NotificationClient.java</code></td><td>Inter-service clients to property, user, and notification services.</td></tr>
+    <tr><td><code>RestTemplateConfig.java</code>, <code>WebSocketConfig.java</code></td><td>Configuration for service calls and streaming/websocket support.</td></tr>
+    <tr><td><code>BookingRequest.java</code>, <code>BookingResponse.java</code>, <code>BookingStatusUpdateRequest.java</code>, <code>BookingCalendarResponse.java</code>, <code>BookingConflictResponse.java</code>, <code>ChatMessageRequest.java</code>, <code>ChatMessageResponse.java</code>, <code>PropertyInfoResponse.java</code>, <code>UserInfoResponse.java</code>, <code>NotificationRequest.java</code></td><td>DTOs for booking, availability, calendar, chat, service lookups, and notifications.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8084, booking_db, JPA, Eureka.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests clients, config, controller, DTOs, entity, repository, services, stream service.</td></tr>
+  </table>
+
+  <h3>Payment Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>PaymentServiceApplication.java</code></td><td>Starts payment microservice.</td></tr>
+    <tr><td><code>PaymentController.java</code></td><td>Payment APIs: create, Stripe/Razorpay webhooks, admin status updates, list my/owner/admin payments, booking lookup, transaction lookup, delete.</td></tr>
+    <tr><td><code>PaymentService.java</code></td><td>Main payment logic: tenant/admin checks, booking lookup, transaction ID generation, payment due validation, payment save, status update, webhooks, reminders, notifications.</td></tr>
+    <tr><td><code>PaymentGatewayService.java</code></td><td>Payment provider abstraction: simulation by default, Stripe payment intent, Razorpay order, HMAC signature verification.</td></tr>
+    <tr><td><code>PaymentReminderScheduler.java</code></td><td>Runs daily scheduled reminder for due payments.</td></tr>
+    <tr><td><code>Payment.java</code></td><td>Entity: userId, ownerId, bookingId, amount, currency, gateway, method, status, transactionId, providerReference, checkoutUrl, due reminders.</td></tr>
+    <tr><td><code>PaymentRepository.java</code></td><td>Database access for payments by user, owner, booking, transaction.</td></tr>
+    <tr><td><code>BookingClient.java</code>, <code>NotificationClient.java</code></td><td>Calls booking service and notification service.</td></tr>
+    <tr><td><code>RestTemplateConfig.java</code>, <code>SchedulingConfig.java</code></td><td>Configures internal/external RestTemplate and enables scheduling.</td></tr>
+    <tr><td><code>PaymentRequest.java</code>, <code>PaymentResponse.java</code>, <code>PaymentStatusUpdateRequest.java</code>, <code>BookingInfoResponse.java</code>, <code>NotificationRequest.java</code></td><td>DTOs for payment creation/status, booking data, notification data.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8085, payment_db, JPA, Eureka, simulation/Stripe/Razorpay config.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests client, config, controller, DTOs, entity, repository, gateway service, scheduler, payment service.</td></tr>
+  </table>
+
+  <h3>Notification Service</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>NotificationServiceApplication.java</code></td><td>Starts notification microservice.</td></tr>
+    <tr><td><code>NotificationController.java</code></td><td>APIs for send notification, test email, admin list, my notifications, recipient lookup, user/admin streams.</td></tr>
+    <tr><td><code>NotificationService.java</code></td><td>Saves notifications, logs them, sends email, publishes stream events, enforces admin access.</td></tr>
+    <tr><td><code>EmailNotificationService.java</code></td><td>Sends actual or simulated email using JavaMailSender.</td></tr>
+    <tr><td><code>NotificationStreamService.java</code></td><td>Manages SSE subscribers and publishes notification updates.</td></tr>
+    <tr><td><code>NotificationMessage.java</code></td><td>Notification model: id, type, recipient, message, createdAt.</td></tr>
+    <tr><td><code>NotificationRepository.java</code></td><td>Stores and retrieves notification messages.</td></tr>
+    <tr><td><code>NotificationRequest.java</code>, <code>NotificationResponse.java</code></td><td>DTOs for notification input and output.</td></tr>
+    <tr><td><code>application.properties</code></td><td>Port 8086, Eureka, email settings, SMTP settings.</td></tr>
+    <tr><td><code>*Test.java</code></td><td>Tests controller, DTOs, entity/model, repository, email service, notification service, stream service.</td></tr>
+  </table>
+
+  <h2>Important Code Lines To Remember</h2>
+  <h3>Frontend</h3>
+  <table>
+    <tr><th>Code</th><th>Meaning</th><th>Why It Matters</th></tr>
+    <tr><td><code>const [session, setSession] = useState(() =&gt; loadSession());</code></td><td>Loads saved session when app starts.</td><td>Keeps user logged in after refresh.</td></tr>
+    <tr><td><code>const role = session?.role ?? "";</code></td><td>Gets current user role.</td><td>Role decides dashboard and permissions.</td></tr>
+    <tr><td><code>const isTenant = role === "TENANT";</code></td><td>Checks tenant role.</td><td>Shows tenant property/booking/payment features.</td></tr>
+    <tr><td><code>useEffect(() =&gt; { if (!session) return; void hydrateApp(session); }, [session]);</code></td><td>Loads dashboard after login.</td><td>Fetches properties, bookings, payments, profile, notifications.</td></tr>
+    <tr><td><code>const results = await Promise.allSettled(tasks);</code></td><td>Runs many API calls together.</td><td>Dashboard can load partial data if one call fails.</td></tr>
+    <tr><td><code>headers.Authorization = `Bearer ${session.token}`;</code></td><td>Sends JWT token.</td><td>Gateway validates authenticated requests.</td></tr>
+    <tr><td><code>headers["X-Auth-Role"] = session.role;</code></td><td>Sends role header.</td><td>Backend checks tenant/owner/admin rules.</td></tr>
+    <tr><td><code>fetch(path, { method, headers, body })</code></td><td>Actual frontend API call.</td><td>Connects React UI to backend gateway.</td></tr>
+    <tr><td><code>friendlyErrorMessage(...)</code></td><td>Converts backend errors into clear user messages.</td><td>Better user experience during wrong password/access denied/server errors.</td></tr>
+  </table>
+
+  <h3>Backend</h3>
+  <table>
+    <tr><th>Code</th><th>Meaning</th><th>Why It Matters</th></tr>
+    <tr><td><code>@RestController</code></td><td>Marks class as REST API controller.</td><td>Returns JSON responses to frontend.</td></tr>
+    <tr><td><code>@RequestMapping("/auth")</code></td><td>Base path for auth APIs.</td><td>Organizes endpoints by service.</td></tr>
+    <tr><td><code>@Valid @RequestBody</code></td><td>Reads and validates JSON request.</td><td>Protects APIs from invalid input.</td></tr>
+    <tr><td><code>ResponseEntity.ok(...)</code></td><td>Returns HTTP 200 response.</td><td>Standard API response format.</td></tr>
+    <tr><td><code>passwordEncoder.encode(request.getPassword())</code></td><td>Hashes password.</td><td>Never stores plain password.</td></tr>
+    <tr><td><code>jwtService.generateToken(user)</code></td><td>Creates JWT token after login.</td><td>Used for protected API access.</td></tr>
+    <tr><td><code>requireAdmin(role)</code></td><td>Checks admin permission.</td><td>Prevents unauthorized access.</td></tr>
+    <tr><td><code>requireOwnerOrAdmin(role)</code></td><td>Allows only owner/admin actions.</td><td>Protects property management.</td></tr>
+    <tr><td><code>BLOCKING_STATUSES</code></td><td>Statuses that block same-date booking.</td><td>Prevents duplicate booking conflict.</td></tr>
+    <tr><td><code>propertyClient.updateBookingStatus(...)</code></td><td>Booking service updates property service.</td><td>Shows inter-service communication.</td></tr>
+    <tr><td><code>"REN-" + UUID.randomUUID()</code></td><td>Generates unique payment transaction ID.</td><td>Tracks each rent payment.</td></tr>
+    <tr><td><code>@Scheduled(cron = "0 0 9 * * *")</code></td><td>Runs payment reminder daily at 9 AM.</td><td>Automates due payment notification.</td></tr>
+    <tr><td><code>notificationRepository.save(message)</code></td><td>Saves notification.</td><td>Creates notification history.</td></tr>
+    <tr><td><code>emailNotificationService.deliver(saved)</code></td><td>Sends or simulates email.</td><td>User gets external alert.</td></tr>
+  </table>
+
+  <h2>How To Explain Swagger Documentation</h2>
+  <p><strong>Say:</strong> I created Swagger/OpenAPI documentation by checking all controller endpoints in auth, user, property, booking, payment, and notification services. I wrote their paths, methods, purpose, security, and responses into an OpenAPI YAML file. Then it can be opened in Swagger Editor to view and test the API documentation.</p>
+  <ul>
+    <li>Open <a href="https://editor.swagger.io/">https://editor.swagger.io/</a></li>
+    <li>Paste <code>rentease-openapi.yaml</code></li>
+    <li>Show grouped APIs: Auth, Users, Properties, Bookings, Payments, Notifications</li>
+    <li>Explain that server URL is <code>http://localhost:8080</code> because frontend uses API Gateway.</li>
+  </ul>
+
+  <h2>Presentation Script</h2>
+  <p><strong>Opening:</strong> Good morning. My project is RentEase, a full-stack property rental platform built using React frontend and Spring Boot microservices. It supports tenant, owner, and admin workflows including authentication, property listing, booking, payment, chat, notifications, Swagger documentation, and testing.</p>
+  <p><strong>Architecture:</strong> The frontend calls the API Gateway. The gateway validates JWT and routes requests to microservices. Eureka provides service discovery. Each service owns its own database and business logic.</p>
+  <p><strong>Frontend:</strong> The React frontend is role-based. Tenant can search and book properties, owner can manage properties and booking requests, and admin can monitor users, bookings, payments, and chats.</p>
+  <p><strong>Closing:</strong> To conclude, RentEase is not only a CRUD project. It demonstrates full-stack development, microservices architecture, JWT security, service discovery, inter-service communication, payment flow, notifications, chat, tests, and Swagger API documentation.</p>
+
+  <h2>Questions They May Ask</h2>
+  <div class="question"><div class="q">1. What is RentEase?</div><div class="a">RentEase is a property rental platform where owners list properties, tenants search/book/pay for rentals, admins monitor activity, and users receive notifications.</div></div>
+  <div class="question"><div class="q">2. Why microservices?</div><div class="a">To separate responsibilities. Auth, users, properties, bookings, payments, and notifications can be developed, tested, and scaled independently.</div></div>
+  <div class="question"><div class="q">3. Why API Gateway?</div><div class="a">It gives one entry point on port 8080, validates JWT, and routes requests to correct services.</div></div>
+  <div class="question"><div class="q">4. Why Eureka?</div><div class="a">Eureka lets services register and discover each other by service name instead of hardcoded URLs.</div></div>
+  <div class="question"><div class="q">5. How does JWT authentication work?</div><div class="a">Auth service generates JWT after login. Frontend stores token and sends it in Authorization header. Gateway validates token before forwarding protected requests.</div></div>
+  <div class="question"><div class="q">6. What are user roles?</div><div class="a">Tenant books and pays, owner manages properties and booking requests, admin monitors and manages platform data.</div></div>
+  <div class="question"><div class="q">7. Why separate database per service?</div><div class="a">Each service owns its data, reducing dependency and following microservice data ownership.</div></div>
+  <div class="question"><div class="q">8. How is booking conflict prevented?</div><div class="a">Booking service checks same property and date against blocking statuses like PENDING, CONFIRMED, PROCESSING, and COMPLETED.</div></div>
+  <div class="question"><div class="q">9. How does payment work?</div><div class="a">Payment service checks booking, creates a unique transaction ID, initializes simulation/Stripe/Razorpay payment, stores payment status, and sends notification.</div></div>
+  <div class="question"><div class="q">10. How does frontend connect to backend?</div><div class="a">Through <code>api.js</code>, using fetch calls to gateway routes. It attaches JWT, user ID, email, and role headers.</div></div>
+  <div class="question"><div class="q">11. Why React?</div><div class="a">React helps build a dynamic single-page application with reusable UI and role-based dashboards.</div></div>
+  <div class="question"><div class="q">12. What is Swagger used for?</div><div class="a">Swagger documents API paths, methods, authentication, and responses so others can understand and test APIs.</div></div>
+  <div class="question"><div class="q">13. What is the hardest part?</div><div class="a">Coordinating service-to-service communication, especially booking with property status, payments, and notifications.</div></div>
+  <div class="question"><div class="q">14. What makes it more than CRUD?</div><div class="a">JWT gateway security, Eureka discovery, profile sync, booking conflict rules, payment gateway abstraction, chat, notifications, scheduled reminders, tests, and Swagger.</div></div>
+  <div class="question"><div class="q">15. How do you run it?</div><div class="a">Start service-registry first, then gateway-service, then auth, user, property, booking, payment, and notification services. Frontend calls gateway on port 8080.</div></div>
+  <div class="question"><div class="q">16. Future improvements?</div><div class="a">Docker, config server, centralized logging, circuit breaker, distributed tracing, production payment keys, Springdoc-generated Swagger UI, cloud deployment.</div></div>
+
+  <h2>If Asked To Explain Any File Quickly</h2>
+  <pre>This file belongs to the [layer name] layer. Its responsibility is [main purpose]. It connects with [other file/service] through [API/repository/client]. It is important because [business reason].</pre>
+  <p><strong>Example:</strong> <code>BookingService.java</code> belongs to the service layer. Its responsibility is booking business logic. It connects with property-service through <code>PropertyClient</code> and notification-service through <code>NotificationClient</code>. It is important because it prevents duplicate bookings and updates property booking status.</p>
+
+  <h2>Run Commands</h2>
+  <pre>mvn clean install
+mvn -pl service-registry spring-boot:run
+mvn -pl gateway-service spring-boot:run
+mvn -pl auth-service spring-boot:run
+mvn -pl user-service spring-boot:run
+mvn -pl property-service spring-boot:run
+mvn -pl booking-service spring-boot:run
+mvn -pl payment-service spring-boot:run
+mvn -pl notification-service spring-boot:run
+
+cd outputs\rentease-react-app
+npm install
+npm run dev
+npm test</pre>
+
+  <h2>Final Confidence Lines</h2>
+  <ul>
+    <li>My frontend is a React role-based dashboard connected to backend microservices through the gateway.</li>
+    <li>My backend is organized into independent Spring Boot microservices with clear responsibilities.</li>
+    <li>JWT and role headers protect actions for tenant, owner, and admin.</li>
+    <li>Swagger/OpenAPI documents the backend APIs for testing and explanation.</li>
+    <li>The project includes both backend and frontend tests, so it is not only implemented but also verified.</li>
+  </ul>
+
+  <p class="small print-note">Note: Do not show real email passwords or secret keys during presentation. If asked, say secrets should be moved to environment variables in production.</p>
+</main>
+</body>
+</html>

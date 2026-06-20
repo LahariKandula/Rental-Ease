@@ -1,0 +1,49 @@
+RentEase Project Presentation - Speaker Notes
+
+Slide 1 - Title
+Introduce RentEase as a full-stack property rental management platform. Mention that it supports tenants, owners, and admins in one system.
+
+Slide 2 - What RentEase Solves
+Explain the problem: rental workflows are usually scattered across calls, manual tracking, and separate payment records. RentEase combines search, booking, payment, chat, and notifications.
+
+Slide 3 - Role-Based Experience
+Explain the three roles. Tenant handles discovery and booking. Owner manages property and requests. Admin monitors platform activity and controls records.
+
+Slide 4 - System Architecture
+Walk from left to right: React frontend sends requests to API Gateway. Gateway validates and routes to Spring Boot microservices. Services register through Eureka and store data in MySQL.
+
+Slide 5 - Microservice Responsibility Map
+Explain that each service has a separate responsibility. This makes the system easier to test, maintain, and scale.
+
+Slide 6 - Use Case View
+Explain the main use cases: authentication, property search, booking, payment, chat, and admin control. Mention that these are shared across roles but access differs.
+
+Slide 7 - Tenant System Flow
+Explain the tenant journey: login, search, check availability, create booking, make payment, chat, and receive alerts.
+
+Slide 8 - Owner and Admin Operating Flow
+Explain owner operations separately from admin operations. Owner focuses on rental business actions. Admin focuses on monitoring and control.
+
+Slide 9 - Sequence Flow: Booking and Payment
+Explain the actual service interaction when a tenant books and pays. The request goes through frontend, gateway, booking service, property service, payment service, and notification service.
+
+Slide 10 - Booking State Diagram
+Explain how booking status changes: pending after request, confirmed after owner approval, processing during payment, completed after payment, cancelled if rejected, failed if payment has an issue.
+
+Slide 11 - Payment State Diagram
+Explain the payment lifecycle: initiated, processing, success, failed, refunded, and payment due for the next rent cycle.
+
+Slide 12 - Service Data Interaction
+Explain that services communicate using DTOs. Property connects with booking, booking connects with payment, and all major events connect with notification.
+
+Slide 13 - Frontend Implementation
+Explain React frontend responsibilities: role-based dashboard, forms, API layer, local session, authorization headers, and friendly error messages.
+
+Slide 14 - Backend Implementation
+Explain backend layers: controller, service, repository, DTO, entity, and client. Mention role checks, JWT gateway filtering, booking conflict checks, and event notifications.
+
+Slide 15 - Testing Implemented
+Explain frontend Jest testing and backend unit testing. Mention final frontend result: 2 suites and 12 tests passed.
+
+Slide 16 - Wrap-Up
+End with the main takeaway: RentEase is not just CRUD. It connects real rental workflows across users, services, payments, notifications, and operational control.

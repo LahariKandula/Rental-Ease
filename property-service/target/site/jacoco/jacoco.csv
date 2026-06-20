@@ -1,0 +1,15 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+property-service,com.rentease.property.dto,NotificationRequest,9,15,0,0,3,7,3,4,3,4
+property-service,com.rentease.property.dto,PropertyRequest,4,34,0,0,2,15,1,10,1,10
+property-service,com.rentease.property.dto,PropertyAvailabilityResponse,0,52,0,0,0,23,0,15,0,15
+property-service,com.rentease.property.dto,PropertyResponse,45,63,0,0,14,28,3,18,3,18
+property-service,com.rentease.property.dto,PropertyBookingStatusUpdateRequest,0,24,0,0,0,11,0,7,0,7
+property-service,com.rentease.property.client,NotificationClient,21,5,0,0,6,1,2,1,2,1
+property-service,com.rentease.property.config,RestTemplateConfig,7,0,0,0,2,0,2,0,2,0
+property-service,com.rentease.property.config,WebSocketConfig,56,0,0,0,7,0,3,0,3,0
+property-service,com.rentease.property.entity,Property,0,108,0,0,0,42,0,21,0,21
+property-service,com.rentease.property,PropertyServiceApplication,8,0,0,0,3,0,2,0,2,0
+property-service,com.rentease.property.controller,PropertyController,35,41,0,0,5,6,5,5,5,5
+property-service,com.rentease.property.service,PropertyStreamService,0,26,0,0,0,7,0,2,0,2
+property-service,com.rentease.property.service,PropertyStreamService.PropertyUpdateMessage,0,17,0,0,0,7,0,5,0,5
+property-service,com.rentease.property.service,PropertyService,166,408,48,38,32,94,41,23,6,15

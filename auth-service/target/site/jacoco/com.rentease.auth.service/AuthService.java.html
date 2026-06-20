@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">auth-service</a> &gt; <a href="index.source.html" class="el_package">com.rentease.auth.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package com.rentease.auth.service;
+
+import com.rentease.auth.client.NotificationClient;
+import com.rentease.auth.dto.AuthResponse;
+import com.rentease.auth.dto.ForgotPasswordRequest;
+import com.rentease.auth.dto.LoginRequest;
+import com.rentease.auth.dto.NotificationRequest;
+import com.rentease.auth.dto.RegisterRequest;
+import com.rentease.auth.dto.ResetPasswordRequest;
+import com.rentease.auth.dto.UserProfileSyncRequest;
+import com.rentease.auth.dto.VerifyResetCodeRequest;
+import com.rentease.auth.entity.AuthUser;
+import com.rentease.auth.repository.AuthUserRepository;
+import com.rentease.auth.security.JwtService;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+<span class="fc" id="L26">public class AuthService {</span>
+
+<span class="fc" id="L28">    private static final SecureRandom RESET_CODE_RANDOM = new SecureRandom();</span>
+
+    @Autowired
+    private AuthUserRepository authUserRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtService jwtService;
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    @Autowired
+    private NotificationClient notificationClient;
+
+    @Value(&quot;${user.profile.sync.max-attempts:5}&quot;)
+    private int maxSyncAttempts;
+
+    @Value(&quot;${user.profile.sync.retry-delay-ms:1000}&quot;)
+    private long syncRetryDelayMs;
+
+    public AuthResponse register(RegisterRequest request) {
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (&quot;ADMIN&quot;.equalsIgnoreCase(request.getRole())) {</span>
+<span class="fc" id="L53">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,</span>
+                    &quot;You cannot create an admin account from signup. Please use an existing admin account.&quot;);
+        }
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">        if (authUserRepository.existsByEmail(request.getEmail())) {</span>
+<span class="nc" id="L57">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Email already registered&quot;);</span>
+        }
+
+<span class="fc" id="L60">        AuthUser user = new AuthUser();</span>
+<span class="fc" id="L61">        user.setName(request.getName());</span>
+<span class="fc" id="L62">        user.setEmail(request.getEmail());</span>
+<span class="fc" id="L63">        user.setPassword(passwordEncoder.encode(request.getPassword()));</span>
+<span class="fc" id="L64">        user.setRole(request.getRole().toUpperCase());</span>
+
+<span class="fc" id="L66">        AuthUser savedUser = authUserRepository.save(user);</span>
+
+        try {
+<span class="fc" id="L69">            syncUserProfile(savedUser);</span>
+<span class="fc" id="L70">        } catch (ResponseStatusException ex) {</span>
+<span class="fc" id="L71">            authUserRepository.delete(savedUser);</span>
+<span class="fc" id="L72">            throw ex;</span>
+<span class="fc" id="L73">        }</span>
+
+<span class="fc" id="L75">        sendRegistrationNotification(savedUser);</span>
+
+<span class="fc" id="L77">        AuthResponse response = new AuthResponse();</span>
+<span class="fc" id="L78">        response.setUserId(savedUser.getId());</span>
+<span class="fc" id="L79">        response.setToken(null);</span>
+<span class="fc" id="L80">        response.setEmail(savedUser.getEmail());</span>
+<span class="fc" id="L81">        response.setRole(savedUser.getRole());</span>
+<span class="fc" id="L82">        response.setMessage(&quot;User registered successfully. Please login to get your token&quot;);</span>
+<span class="fc" id="L83">        return response;</span>
+    }
+
+    public AuthResponse login(LoginRequest request) {
+<span class="fc" id="L87">        AuthUser user = authUserRepository.findByEmail(request.getEmail())</span>
+<span class="pc" id="L88">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Email is not registered&quot;));</span>
+
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {</span>
+<span class="nc" id="L91">            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;Wrong password&quot;);</span>
+        }
+
+<span class="fc" id="L94">        sendLoginNotification(user);</span>
+
+<span class="fc" id="L96">        AuthResponse response = new AuthResponse();</span>
+<span class="fc" id="L97">        response.setUserId(user.getId());</span>
+<span class="fc" id="L98">        response.setToken(jwtService.generateToken(user));</span>
+<span class="fc" id="L99">        response.setEmail(user.getEmail());</span>
+<span class="fc" id="L100">        response.setRole(user.getRole());</span>
+<span class="fc" id="L101">        response.setMessage(&quot;Login successful&quot;);</span>
+<span class="fc" id="L102">        return response;</span>
+    }
+
+    public AuthResponse requestPasswordReset(ForgotPasswordRequest request) {
+<span class="nc" id="L106">        AuthUser user = authUserRepository.findByEmail(request.getEmail())</span>
+<span class="nc" id="L107">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Email is not registered&quot;));</span>
+
+<span class="nc" id="L109">        String code = String.format(&quot;%06d&quot;, RESET_CODE_RANDOM.nextInt(1_000_000));</span>
+<span class="nc" id="L110">        user.setPasswordResetCode(code);</span>
+<span class="nc" id="L111">        user.setPasswordResetExpiresAt(LocalDateTime.now().plusMinutes(10));</span>
+<span class="nc" id="L112">        AuthUser savedUser = authUserRepository.save(user);</span>
+
+<span class="nc" id="L114">        sendPasswordResetNotification(savedUser, code);</span>
+<span class="nc" id="L115">        return messageResponse(savedUser, &quot;Password reset code sent to your email&quot;);</span>
+    }
+
+    public AuthResponse verifyResetCode(VerifyResetCodeRequest request) {
+<span class="nc" id="L119">        AuthUser user = findUserForValidResetCode(request.getEmail(), request.getCode());</span>
+<span class="nc" id="L120">        return messageResponse(user, &quot;Code verified. You can reset your password now.&quot;);</span>
+    }
+
+    public AuthResponse resetPassword(ResetPasswordRequest request) {
+<span class="nc" id="L124">        AuthUser user = findUserForValidResetCode(request.getEmail(), request.getCode());</span>
+<span class="nc" id="L125">        user.setPassword(passwordEncoder.encode(request.getNewPassword()));</span>
+<span class="nc" id="L126">        user.setPasswordResetCode(null);</span>
+<span class="nc" id="L127">        user.setPasswordResetExpiresAt(null);</span>
+<span class="nc" id="L128">        AuthUser savedUser = authUserRepository.save(user);</span>
+<span class="nc" id="L129">        sendPasswordChangedNotification(savedUser);</span>
+<span class="nc" id="L130">        return messageResponse(savedUser, &quot;Password reset successful. Please login with your new password.&quot;);</span>
+    }
+
+    private void syncUserProfile(AuthUser savedUser) {
+<span class="fc" id="L134">        UserProfileSyncRequest request = new UserProfileSyncRequest();</span>
+<span class="fc" id="L135">        request.setName(savedUser.getName());</span>
+<span class="fc" id="L136">        request.setEmail(savedUser.getEmail());</span>
+<span class="fc" id="L137">        request.setRole(savedUser.getRole());</span>
+
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        for (int attempt = 1; attempt &lt;= maxSyncAttempts; attempt++) {</span>
+            try {
+<span class="fc" id="L141">                restTemplate.postForObject(&quot;http://USER-SERVICE/users/internal/sync&quot;, request, Void.class);</span>
+<span class="fc" id="L142">                return;</span>
+<span class="fc" id="L143">            } catch (Exception ex) {</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">                if (attempt == maxSyncAttempts) {</span>
+<span class="fc" id="L145">                    throw new ResponseStatusException(</span>
+                            HttpStatus.SERVICE_UNAVAILABLE,
+                            &quot;Registration failed because user profile could not be created in user-service&quot;);
+                }
+<span class="nc" id="L149">                sleepBeforeRetry();</span>
+            }
+        }
+<span class="nc" id="L152">    }</span>
+
+    private void sleepBeforeRetry() {
+        try {
+<span class="nc" id="L156">            Thread.sleep(syncRetryDelayMs);</span>
+<span class="nc" id="L157">        } catch (InterruptedException ex) {</span>
+<span class="nc" id="L158">            Thread.currentThread().interrupt();</span>
+<span class="nc" id="L159">            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Profile sync retry interrupted&quot;);</span>
+<span class="nc" id="L160">        }</span>
+<span class="nc" id="L161">    }</span>
+
+    private void sendRegistrationNotification(AuthUser user) {
+<span class="fc" id="L164">        NotificationRequest request = new NotificationRequest();</span>
+<span class="fc" id="L165">        request.setType(&quot;SIGNUP_WELCOME&quot;);</span>
+<span class="fc" id="L166">        request.setRecipient(user.getEmail());</span>
+<span class="fc" id="L167">        request.setMessage(&quot;Welcome to RentEase, &quot; + user.getName()</span>
+<span class="fc" id="L168">                + &quot;. Your &quot; + user.getRole() + &quot; account is ready. You can now sign in and start using the platform.&quot;);</span>
+<span class="fc" id="L169">        notificationClient.sendNotification(request);</span>
+<span class="fc" id="L170">    }</span>
+
+    private void sendLoginNotification(AuthUser user) {
+<span class="fc" id="L173">        NotificationRequest request = new NotificationRequest();</span>
+<span class="fc" id="L174">        request.setType(&quot;LOGIN_ALERT&quot;);</span>
+<span class="fc" id="L175">        request.setRecipient(user.getEmail());</span>
+<span class="fc" id="L176">        request.setMessage(&quot;Hi &quot; + user.getName()</span>
+                + &quot;, your RentEase account was just signed in. If this was not you, reset your password immediately.&quot;);
+<span class="fc" id="L178">        notificationClient.sendNotification(request);</span>
+<span class="fc" id="L179">    }</span>
+
+    private void sendPasswordResetNotification(AuthUser user, String code) {
+<span class="nc" id="L182">        NotificationRequest request = new NotificationRequest();</span>
+<span class="nc" id="L183">        request.setType(&quot;PASSWORD_RESET_CODE&quot;);</span>
+<span class="nc" id="L184">        request.setRecipient(user.getEmail());</span>
+<span class="nc" id="L185">        request.setMessage(&quot;Hi &quot; + user.getName() + &quot;, your RentEase password reset code is &quot; + code</span>
+                + &quot;. This code expires in 10 minutes.&quot;);
+<span class="nc" id="L187">        notificationClient.sendNotification(request);</span>
+<span class="nc" id="L188">    }</span>
+
+    private void sendPasswordChangedNotification(AuthUser user) {
+<span class="nc" id="L191">        NotificationRequest request = new NotificationRequest();</span>
+<span class="nc" id="L192">        request.setType(&quot;PASSWORD_CHANGED&quot;);</span>
+<span class="nc" id="L193">        request.setRecipient(user.getEmail());</span>
+<span class="nc" id="L194">        request.setMessage(&quot;Hi &quot; + user.getName()</span>
+                + &quot;, your RentEase password was changed successfully. You can now login with the new password.&quot;);
+<span class="nc" id="L196">        notificationClient.sendNotification(request);</span>
+<span class="nc" id="L197">    }</span>
+
+    private AuthUser findUserForValidResetCode(String email, String code) {
+<span class="nc" id="L200">        AuthUser user = authUserRepository.findByEmail(email)</span>
+<span class="nc" id="L201">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Email is not registered&quot;));</span>
+
+<span class="nc bnc" id="L203" title="All 4 branches missed.">        if (user.getPasswordResetCode() == null || !user.getPasswordResetCode().equals(code)) {</span>
+<span class="nc" id="L204">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;The reset code is incorrect&quot;);</span>
+        }
+<span class="nc bnc" id="L206" title="All 4 branches missed.">        if (user.getPasswordResetExpiresAt() == null || user.getPasswordResetExpiresAt().isBefore(LocalDateTime.now())) {</span>
+<span class="nc" id="L207">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;The reset code has expired&quot;);</span>
+        }
+<span class="nc" id="L209">        return user;</span>
+    }
+
+    private AuthResponse messageResponse(AuthUser user, String message) {
+<span class="nc" id="L213">        AuthResponse response = new AuthResponse();</span>
+<span class="nc" id="L214">        response.setUserId(user.getId());</span>
+<span class="nc" id="L215">        response.setToken(null);</span>
+<span class="nc" id="L216">        response.setEmail(user.getEmail());</span>
+<span class="nc" id="L217">        response.setRole(user.getRole());</span>
+<span class="nc" id="L218">        response.setMessage(message);</span>
+<span class="nc" id="L219">        return response;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,5 @@
+RentEase Project Presentation
+Slides: 16
+PPTX: C:/Users/HP/eclipse-workspace/RentEase1/outputs/RentEase_Project_Presentation.pptx
+Previews: C:/Users/HP/eclipse-workspace/RentEase1/outputs/rentease-project-previews
+Contents: overview, architecture, use cases, workflows, sequence flow, state diagrams, modules, testing, conclusion.

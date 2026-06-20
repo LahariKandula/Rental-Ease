@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChatMessageResponse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">booking-service</a> &gt; <a href="index.source.html" class="el_package">com.rentease.booking.dto</a> &gt; <span class="el_source">ChatMessageResponse.java</span></div><h1>ChatMessageResponse.java</h1><pre class="source lang-java linenums">package com.rentease.booking.dto;
+
+import java.time.LocalDateTime;
+
+public class ChatMessageResponse {
+
+    private Long id;
+    private Long bookingId;
+    private Long senderUserId;
+    private String senderRole;
+    private String senderEmail;
+    private String message;
+    private LocalDateTime createdAt;
+
+<span class="nc" id="L15">    public ChatMessageResponse() {</span>
+<span class="nc" id="L16">    }</span>
+
+    public Long getId() {
+<span class="nc" id="L19">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="nc" id="L23">        this.id = id;</span>
+<span class="nc" id="L24">    }</span>
+
+    public Long getBookingId() {
+<span class="nc" id="L27">        return bookingId;</span>
+    }
+
+    public void setBookingId(Long bookingId) {
+<span class="nc" id="L31">        this.bookingId = bookingId;</span>
+<span class="nc" id="L32">    }</span>
+
+    public Long getSenderUserId() {
+<span class="nc" id="L35">        return senderUserId;</span>
+    }
+
+    public void setSenderUserId(Long senderUserId) {
+<span class="nc" id="L39">        this.senderUserId = senderUserId;</span>
+<span class="nc" id="L40">    }</span>
+
+    public String getSenderRole() {
+<span class="nc" id="L43">        return senderRole;</span>
+    }
+
+    public void setSenderRole(String senderRole) {
+<span class="nc" id="L47">        this.senderRole = senderRole;</span>
+<span class="nc" id="L48">    }</span>
+
+    public String getSenderEmail() {
+<span class="nc" id="L51">        return senderEmail;</span>
+    }
+
+    public void setSenderEmail(String senderEmail) {
+<span class="nc" id="L55">        this.senderEmail = senderEmail;</span>
+<span class="nc" id="L56">    }</span>
+
+    public String getMessage() {
+<span class="nc" id="L59">        return message;</span>
+    }
+
+    public void setMessage(String message) {
+<span class="nc" id="L63">        this.message = message;</span>
+<span class="nc" id="L64">    }</span>
+
+    public LocalDateTime getCreatedAt() {
+<span class="nc" id="L67">        return createdAt;</span>
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+<span class="nc" id="L71">        this.createdAt = createdAt;</span>
+<span class="nc" id="L72">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

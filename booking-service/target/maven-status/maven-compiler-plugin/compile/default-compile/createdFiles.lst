@@ -1,0 +1,7 @@
+com\rentease\booking\client\UserClient.class
+com\rentease\booking\dto\UserInfoResponse.class
+com\rentease\booking\dto\ChatMessageResponse.class
+com\rentease\booking\service\BookingChatService.class
+com\rentease\booking\dto\ChatMessageRequest.class
+com\rentease\booking\entity\ChatMessage.class
+com\rentease\booking\repository\ChatMessageRepository.class

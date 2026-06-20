@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info:
+  title: RentEase Microservices API
+  version: 1.0.0
+  description: Swagger/OpenAPI documentation for the RentEase property rental platform.
+servers:
+  - url: http://localhost:8080
+    description: Spring Cloud Gateway
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Users
+  - name: Properties
+  - name: Bookings
+  - name: Payments
+  - name: Notifications
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Register tenant or owner account
+      responses: { "201": { description: Registered } }
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Login and receive JWT
+      responses: { "200": { description: Authenticated } }
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Send reset code to email
+      responses: { "200": { description: Reset code sent } }
+  /auth/verify-reset-code:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Verify reset code
+      responses: { "200": { description: Code verified } }
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Reset password
+      responses: { "200": { description: Password reset } }
+  /users:
+    get:
+      tags: [Users]
+      summary: Admin list users
+      responses: { "200": { description: Users returned } }
+    post:
+      tags: [Users]
+      summary: Admin create user profile
+      responses: { "201": { description: User created } }
+  /users/me:
+    get:
+      tags: [Users]
+      summary: Get logged-in user profile
+      responses: { "200": { description: Profile returned } }
+    put:
+      tags: [Users]
+      summary: Update own profile
+      responses: { "200": { description: Profile updated } }
+  /properties:
+    get:
+      tags: [Properties]
+      summary: Search properties
+      parameters:
+        - { name: query, in: query, schema: { type: string } }
+        - { name: location, in: query, schema: { type: string } }
+        - { name: minPrice, in: query, schema: { type: number } }
+        - { name: maxPrice, in: query, schema: { type: number } }
+      responses: { "200": { description: Properties returned } }
+    post:
+      tags: [Properties]
+      summary: Owner/admin create property
+      responses: { "201": { description: Property created } }
+  /bookings:
+    get:
+      tags: [Bookings]
+      summary: Admin list bookings
+      responses: { "200": { description: Bookings returned } }
+    post:
+      tags: [Bookings]
+      summary: Tenant/admin create booking
+      responses: { "201": { description: Booking created }, "409": { description: Date conflict } }
+  /bookings/my:
+    get:
+      tags: [Bookings]
+      summary: Tenant list own bookings
+      responses: { "200": { description: Bookings returned } }
+  /bookings/{id}/messages:
+    get:
+      tags: [Bookings]
+      summary: Read booking chat messages
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      responses: { "200": { description: Messages returned } }
+    post:
+      tags: [Bookings]
+      summary: Send booking chat message
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      responses: { "201": { description: Message sent } }
+  /payments:
+    get:
+      tags: [Payments]
+      summary: Admin list payments
+      responses: { "200": { description: Payments returned } }
+    post:
+      tags: [Payments]
+      summary: Create payment for booking
+      responses: { "201": { description: Payment created } }
+  /payments/webhooks/stripe:
+    post:
+      tags: [Payments]
+      security: []
+      summary: Stripe payment webhook
+      responses: { "200": { description: Payment status updated } }
+  /payments/webhooks/razorpay:
+    post:
+      tags: [Payments]
+      security: []
+      summary: Razorpay payment webhook
+      responses: { "200": { description: Payment status updated } }
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: Admin list notifications
+      responses: { "200": { description: Notifications returned } }
+    post:
+      tags: [Notifications]
+      summary: Send notification
+      responses: { "201": { description: Notification created } }
+  /notifications/my:
+    get:
+      tags: [Notifications]
+      summary: User list own notifications
+      responses: { "200": { description: Notifications returned } }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    AuthRole:
+      name: X-Auth-Role
+      in: header
+      schema: { type: string, enum: [ADMIN, OWNER, TENANT] }
+    AuthUser:
+      name: X-Auth-User
+      in: header
+      schema: { type: string, format: email }
+    AuthUserId:
+      name: X-Auth-User-Id
+      in: header
+      schema: { type: integer }

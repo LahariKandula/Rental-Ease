@@ -1,0 +1,13 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-05-09T12:30:27.670+05:30  INFO 22104 --- [service-registry] [           main] c.r.registry.ServiceRegistryApplication  : Starting ServiceRegistryApplication using Java 21.0.7 with PID 22104 (C:\Users\HP\eclipse-workspace\RentEase1\service-registry\target\classes started by HP in C:\Users\HP\eclipse-workspace\RentEase1\service-registry)
+2026-05-09T12:30:27.674+05:30  INFO 22104 --- [service-registry] [           main] c.r.registry.ServiceRegistryApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-05-09T12:30:29.035+05:30  INFO 22104 --- [service-registry] [           main] c.r.registry.ServiceRegistryApplication  : Started ServiceRegistryApplication in 1.881 seconds (process running for 2.252)

@@ -1,0 +1,120 @@
+{"kind":"textbox","slide":1,"text":"REACT ADVANCED BASICS","bbox":[104,96,280,20]}
+{"kind":"textbox","slide":1,"text":"Component Lifecycle,\nFragments and Pure Components","bbox":[104,128,650,118]}
+{"kind":"textbox","slide":1,"text":"A larger and more informative presentation covering concept meaning, methods, use cases, optimization notes, and a practical VS Code example.","bbox":[104,268,640,68]}
+{"kind":"textbox","slide":1,"text":"Presentation Scope","bbox":[802,146,304,24]}
+{"kind":"textbox","slide":1,"text":"• Lifecycle stages and methods\n• Fragments and their syntax\n• Pure component optimization\n• Practical React example","bbox":[802,182,304,160]}
+{"kind":"textbox","slide":1,"text":"Learning Outcome","bbox":[802,402,304,24]}
+{"kind":"textbox","slide":1,"text":"• Understand when code runs\n• Write cleaner JSX\n• Know when to optimize rendering","bbox":[802,438,304,88]}
+{"kind":"textbox","slide":1,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":1,"text":"Slide 1","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":2,"text":"AGENDA","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":2,"text":"Presentation Roadmap","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":2,"text":"This deck explains each concept step by step and ends with code plus reference links.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":2,"text":"1. Lifecycle Overview","bbox":[94,222,308,24]}
+{"kind":"textbox","slide":2,"text":"• Meaning of lifecycle\n• Main phases in React","bbox":[94,258,308,72]}
+{"kind":"textbox","slide":2,"text":"2. Lifecycle Methods","bbox":[490,222,308,24]}
+{"kind":"textbox","slide":2,"text":"• Important methods in class components\n• Modern hook-based view","bbox":[490,258,308,72]}
+{"kind":"textbox","slide":2,"text":"3. React Fragments","bbox":[886,222,308,24]}
+{"kind":"textbox","slide":2,"text":"• Purpose, syntax, and benefits\n• Where fragments are useful","bbox":[886,258,308,72]}
+{"kind":"textbox","slide":2,"text":"4. Pure Components","bbox":[94,402,308,24]}
+{"kind":"textbox","slide":2,"text":"• How shallow comparison works\n• React.PureComponent and memo","bbox":[94,438,308,72]}
+{"kind":"textbox","slide":2,"text":"5. Comparison","bbox":[490,402,308,24]}
+{"kind":"textbox","slide":2,"text":"• How all three ideas differ\n• When to use them together","bbox":[490,438,308,72]}
+{"kind":"textbox","slide":2,"text":"6. Example + References","bbox":[886,402,308,24]}
+{"kind":"textbox","slide":2,"text":"• VS Code style sample\n• Shared video links included","bbox":[886,438,308,72]}
+{"kind":"textbox","slide":2,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":2,"text":"Slide 2","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":3,"text":"LIFECYCLE","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":3,"text":"Component Lifecycle Overview","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":3,"text":"Lifecycle is the series of stages a component passes through during its existence in a React application.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":3,"text":"Mounting","bbox":[94,226,314,24]}
+{"kind":"textbox","slide":3,"text":"• Component is created and inserted into the DOM.\n• Initial state is prepared and first render happens.\n• A good time to start API calls or subscriptions.","bbox":[94,262,314,196]}
+{"kind":"textbox","slide":3,"text":"Updating","bbox":[486,226,314,24]}
+{"kind":"textbox","slide":3,"text":"• Runs when props or state values change.\n• React recalculates the UI and updates the view.\n• Useful for reacting to changed data or inputs.","bbox":[486,262,314,196]}
+{"kind":"textbox","slide":3,"text":"Unmounting","bbox":[878,226,316,24]}
+{"kind":"textbox","slide":3,"text":"• Happens when a component is removed from the UI.\n• Cleanup avoids memory leaks and extra listeners.\n• Timers and subscriptions should be cleared here.","bbox":[878,262,316,196]}
+{"kind":"textbox","slide":3,"text":"Key idea: lifecycle knowledge helps you control side effects, rendering behavior, and resource cleanup.","bbox":[72,520,1030,26]}
+{"kind":"textbox","slide":3,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":3,"text":"Slide 3","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":4,"text":"LIFECYCLE METHODS","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":4,"text":"Important Lifecycle Methods and Modern Hook Mapping","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":4,"text":"Older class components use explicit lifecycle methods, while modern React mostly uses hooks.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":4,"text":"Mounting Methods","bbox":[94,220,324,24]}
+{"kind":"textbox","slide":4,"text":"• constructor() initializes state and binds functions.\n• render() returns JSX.\n• componentDidMount() runs after first render.","bbox":[94,256,324,182]}
+{"kind":"textbox","slide":4,"text":"Updating Methods","bbox":[482,220,324,24]}
+{"kind":"textbox","slide":4,"text":"• shouldComponentUpdate() controls re-rendering.\n• componentDidUpdate() runs after updates.\n• getDerivedStateFromProps() updates state from props when needed.","bbox":[482,256,324,182]}
+{"kind":"textbox","slide":4,"text":"Unmounting Method","bbox":[870,220,324,24]}
+{"kind":"textbox","slide":4,"text":"• componentWillUnmount() runs before removal.\n• Used for cleanup of timers or subscriptions.\n• Important in real apps with events or APIs.","bbox":[870,256,324,182]}
+{"kind":"textbox","slide":4,"text":"Modern React mapping","bbox":[98,508,240,20]}
+{"kind":"textbox","slide":4,"text":"• useEffect commonly replaces componentDidMount, componentDidUpdate, and componentWillUnmount patterns.\n• The cleanup function returned by useEffect works like unmount cleanup.\n• Hooks are preferred in new React projects because they are simpler and more flexible.","bbox":[98,540,1030,56]}
+{"kind":"textbox","slide":4,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":4,"text":"Slide 4","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":5,"text":"FRAGMENTS","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":5,"text":"React Fragments and Clean JSX Structure","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":5,"text":"Fragments let developers group children together without introducing an extra container element.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":5,"text":"Definition","bbox":[94,224,308,24]}
+{"kind":"textbox","slide":5,"text":"• A fragment is a wrapper with no extra DOM output.\n• It allows multiple sibling elements to be returned together.\n• It keeps JSX compact and readable.","bbox":[94,260,308,186]}
+{"kind":"textbox","slide":5,"text":"Syntax Choices","bbox":[490,224,308,24]}
+{"kind":"textbox","slide":5,"text":"• Short syntax: <> ... </>\n• Full syntax: <React.Fragment> ... </React.Fragment>\n• Use the full syntax when a key prop is needed.","bbox":[490,260,308,186]}
+{"kind":"textbox","slide":5,"text":"Common Use Cases","bbox":[886,224,308,24]}
+{"kind":"textbox","slide":5,"text":"• Rendering table rows and cells.\n• Returning several elements from a small component.\n• Avoiding layout issues caused by extra wrapper divs.","bbox":[886,260,308,186]}
+{"kind":"textbox","slide":5,"text":"<>\n  <h2>Profile</h2>\n  <p>Clean UI without extra wrappers</p>\n</>","bbox":[98,516,320,72]}
+{"kind":"textbox","slide":5,"text":"Benefit: fragments improve maintainability by keeping markup semantically cleaner and visually simpler.","bbox":[466,534,620,34]}
+{"kind":"textbox","slide":5,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":5,"text":"Slide 5","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":6,"text":"PURE COMPONENTS","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":6,"text":"Pure Components and Rendering Optimization","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":6,"text":"Pure components help performance by avoiding re-renders when values have not changed.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":6,"text":"Core Idea","bbox":[94,224,308,24]}
+{"kind":"textbox","slide":6,"text":"• Same props and state should give the same output.\n• React performs shallow comparison on props and state.\n• If no change is detected, render is skipped.","bbox":[94,260,308,192]}
+{"kind":"textbox","slide":6,"text":"Class-Based Approach","bbox":[490,224,308,24]}
+{"kind":"textbox","slide":6,"text":"• Use React.PureComponent in class components.\n• It automatically provides shallow comparison behavior.\n• It is useful in older class-heavy projects.","bbox":[490,260,308,192]}
+{"kind":"textbox","slide":6,"text":"Function-Based Approach","bbox":[886,224,308,24]}
+{"kind":"textbox","slide":6,"text":"• Use React.memo for function components.\n• It provides similar optimization for props.\n• Useful for repeated UI elements and dashboards.","bbox":[886,260,308,192]}
+{"kind":"textbox","slide":6,"text":"Important caution","bbox":[98,520,220,20]}
+{"kind":"textbox","slide":6,"text":"• Shallow comparison does not deeply inspect nested objects and arrays.\n• Creating a new object each render can still trigger updates.","bbox":[98,548,1020,38]}
+{"kind":"textbox","slide":6,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":6,"text":"Slide 6","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":7,"text":"COMPARISON","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":7,"text":"Lifecycle vs Fragments vs Pure Components","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":7,"text":"These ideas are related to different parts of component design: behavior, structure, and performance.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":7,"text":"Concept","bbox":[80,212,200,22]}
+{"kind":"textbox","slide":7,"text":"Main Purpose","bbox":[296,212,278,22]}
+{"kind":"textbox","slide":7,"text":"Best Use","bbox":[590,212,278,22]}
+{"kind":"textbox","slide":7,"text":"Key Note","bbox":[884,212,316,22]}
+{"kind":"textbox","slide":7,"text":"Lifecycle","bbox":[84,276,192,58]}
+{"kind":"textbox","slide":7,"text":"Controls when logic runs in a component.","bbox":[300,276,270,58]}
+{"kind":"textbox","slide":7,"text":"Data fetching, updates, cleanup.","bbox":[594,276,270,58]}
+{"kind":"textbox","slide":7,"text":"Important for app reliability and side effects.","bbox":[888,276,308,58]}
+{"kind":"textbox","slide":7,"text":"Fragments","bbox":[84,368,192,58]}
+{"kind":"textbox","slide":7,"text":"Improves JSX structure without extra nodes.","bbox":[300,368,270,58]}
+{"kind":"textbox","slide":7,"text":"Small reusable components, lists, tables.","bbox":[594,368,270,58]}
+{"kind":"textbox","slide":7,"text":"Best when wrapper divs are unnecessary.","bbox":[888,368,308,58]}
+{"kind":"textbox","slide":7,"text":"Pure Components","bbox":[84,460,192,58]}
+{"kind":"textbox","slide":7,"text":"Optimizes rendering behavior.","bbox":[300,460,270,58]}
+{"kind":"textbox","slide":7,"text":"Repeated components and performance-sensitive screens.","bbox":[594,460,270,58]}
+{"kind":"textbox","slide":7,"text":"Works best with stable props and simple comparisons.","bbox":[888,460,308,58]}
+{"kind":"textbox","slide":7,"text":"Combined use: lifecycle manages behavior, fragments manage structure, and pure components manage rendering efficiency.","bbox":[72,602,1080,26]}
+{"kind":"textbox","slide":7,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":7,"text":"Slide 7","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":8,"text":"CODE EXAMPLE","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":8,"text":"Detailed React Example in VS Code Style","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":8,"text":"This example combines lifecycle logic through useEffect, fragment syntax, and optimization with memo.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":8,"text":"UserCard.jsx","bbox":[98,210,180,18]}
+{"kind":"textbox","slide":8,"text":"import React, { memo, useEffect } from \"react\";\n\nconst UserCard = memo(({ name }) => {\n  useEffect(() => {\n    console.log(\"Component mounted or updated\");\n\n    return () => {\n      console.log(\"Component unmounted\");\n    };\n  }, [name]);\n\n  return (\n    <>\n      <h2>{name}</h2>\n      <p>Learning lifecycle, fragments and optimization</p>\n    </>\n  );\n});\n\nexport default UserCard;","bbox":[98,238,610,316]}
+{"kind":"textbox","slide":8,"text":"Explanation","bbox":[776,256,368,24]}
+{"kind":"textbox","slide":8,"text":"• useEffect handles side effects after render.\n• Its cleanup function works during unmounting.\n• Fragment returns multiple elements together.\n• memo prevents unnecessary re-rendering if props do not change.","bbox":[776,292,368,172]}
+{"kind":"textbox","slide":8,"text":"Why this matters","bbox":[776,514,368,24]}
+{"kind":"textbox","slide":8,"text":"• This pattern is practical for cards, profiles, and reusable widgets.\n• It mixes structure, behavior, and optimization in one simple example.","bbox":[776,550,368,52]}
+{"kind":"textbox","slide":8,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":8,"text":"Slide 8","bbox":[1130,692,78,12]}
+{"kind":"textbox","slide":9,"text":"REFERENCES","bbox":[72,40,220,18]}
+{"kind":"textbox","slide":9,"text":"Video References and Final Notes","bbox":[72,72,980,48]}
+{"kind":"textbox","slide":9,"text":"The requested video links are included below as topic references for this deck.","bbox":[72,124,1060,42]}
+{"kind":"textbox","slide":9,"text":"Shared YouTube Links","bbox":[98,216,240,22]}
+{"kind":"textbox","slide":9,"text":"• https://youtu.be/YCRuTT31qR0\n• https://youtu.be/KDXZibVdiEI\n• https://youtu.be/DyPkojd1fas\n• https://youtu.be/bHdh1T0-US4","bbox":[98,258,520,170]}
+{"kind":"textbox","slide":9,"text":"Final Learning Points","bbox":[716,216,260,22]}
+{"kind":"textbox","slide":9,"text":"• Understand component lifecycle to manage execution timing.\n• Use fragments for cleaner JSX and fewer wrapper nodes.\n• Use PureComponent or memo only when optimization is actually helpful.\n• Combine all three ideas to write cleaner and smarter React components.","bbox":[716,258,410,180]}
+{"kind":"textbox","slide":9,"text":"This larger deck was designed to be more informative than the earlier short version while still staying neat and classroom-friendly.","bbox":[98,506,1010,30]}
+{"kind":"textbox","slide":9,"text":"Detailed React concept deck","bbox":[72,692,220,12]}
+{"kind":"textbox","slide":9,"text":"Slide 9","bbox":[1130,692,78,12]}

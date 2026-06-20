@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\notification-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\gateway-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\service-registry"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\payment-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\booking-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\property-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\user-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\auth-service"/>
+			<item value="C:\Users\HP\eclipse-workspace\RentEase1\api-gateway"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

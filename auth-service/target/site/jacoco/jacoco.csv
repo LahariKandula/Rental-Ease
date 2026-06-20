@@ -1,0 +1,17 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+auth-service,com.rentease.auth.config,RestTemplateConfig,0,7,0,0,0,2,0,2,0,2
+auth-service,com.rentease.auth.config,SecurityConfig,42,7,0,0,8,2,4,2,4,2
+auth-service,com.rentease.auth.service,AuthService,244,227,12,6,53,58,19,8,11,7
+auth-service,com.rentease.auth.dto,NotificationRequest,9,15,0,0,3,7,3,4,3,4
+auth-service,com.rentease.auth.dto,ForgotPasswordRequest,10,0,0,0,4,0,3,0,3,0
+auth-service,com.rentease.auth.dto,RegisterRequest,0,31,0,0,0,14,0,9,0,9
+auth-service,com.rentease.auth.dto,LoginRequest,0,17,0,0,0,8,0,5,0,5
+auth-service,com.rentease.auth.dto,AuthResponse,18,38,0,0,7,17,1,11,1,11
+auth-service,com.rentease.auth.dto,UserProfileSyncRequest,0,24,0,0,0,11,0,7,0,7
+auth-service,com.rentease.auth.dto,ResetPasswordRequest,24,0,0,0,10,0,7,0,7,0
+auth-service,com.rentease.auth.dto,VerifyResetCodeRequest,17,0,0,0,7,0,5,0,5,0
+auth-service,com.rentease.auth.controller,AuthController,18,17,0,0,3,3,3,3,3,3
+auth-service,com.rentease.auth.client,NotificationClient,21,5,0,0,6,1,2,1,2,1
+auth-service,com.rentease.auth,AuthServiceApplication,8,0,0,0,3,0,2,0,2,0
+auth-service,com.rentease.auth.entity,AuthUser,14,56,0,0,6,24,4,12,4,12
+auth-service,com.rentease.auth.security,JwtService,0,37,0,0,0,11,0,3,0,3

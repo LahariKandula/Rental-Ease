@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Property.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">property-service</a> &gt; <a href="index.source.html" class="el_package">com.rentease.property.entity</a> &gt; <span class="el_source">Property.java</span></div><h1>Property.java</h1><pre class="source lang-java linenums">package com.rentease.property.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = &quot;properties&quot;)
+public class Property {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+    private String location;
+    private BigDecimal price;
+    @Lob
+    private String imageUrl;
+    private Long ownerId;
+    private boolean booked;
+    private Long currentBookingId;
+    private Long bookedByUserId;
+
+<span class="fc" id="L29">    public Property() {</span>
+<span class="fc" id="L30">    }</span>
+
+    public Property(Long id, String title, String location, BigDecimal price, Long ownerId,
+                    boolean booked, Long currentBookingId, Long bookedByUserId) {
+<span class="fc" id="L34">        this(id, title, location, price, null, ownerId, booked, currentBookingId, bookedByUserId);</span>
+<span class="fc" id="L35">    }</span>
+
+    public Property(Long id, String title, String location, BigDecimal price, String imageUrl, Long ownerId,
+<span class="fc" id="L38">                    boolean booked, Long currentBookingId, Long bookedByUserId) {</span>
+<span class="fc" id="L39">        this.id = id;</span>
+<span class="fc" id="L40">        this.title = title;</span>
+<span class="fc" id="L41">        this.location = location;</span>
+<span class="fc" id="L42">        this.price = price;</span>
+<span class="fc" id="L43">        this.imageUrl = imageUrl;</span>
+<span class="fc" id="L44">        this.ownerId = ownerId;</span>
+<span class="fc" id="L45">        this.booked = booked;</span>
+<span class="fc" id="L46">        this.currentBookingId = currentBookingId;</span>
+<span class="fc" id="L47">        this.bookedByUserId = bookedByUserId;</span>
+<span class="fc" id="L48">    }</span>
+
+    public Long getId() {
+<span class="fc" id="L51">        return id;</span>
+    }
+
+    public void setId(Long id) {
+<span class="fc" id="L55">        this.id = id;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String getTitle() {
+<span class="fc" id="L59">        return title;</span>
+    }
+
+    public void setTitle(String title) {
+<span class="fc" id="L63">        this.title = title;</span>
+<span class="fc" id="L64">    }</span>
+
+    public String getLocation() {
+<span class="fc" id="L67">        return location;</span>
+    }
+
+    public void setLocation(String location) {
+<span class="fc" id="L71">        this.location = location;</span>
+<span class="fc" id="L72">    }</span>
+
+    public BigDecimal getPrice() {
+<span class="fc" id="L75">        return price;</span>
+    }
+
+    public void setPrice(BigDecimal price) {
+<span class="fc" id="L79">        this.price = price;</span>
+<span class="fc" id="L80">    }</span>
+
+    public String getImageUrl() {
+<span class="fc" id="L83">        return imageUrl;</span>
+    }
+
+    public void setImageUrl(String imageUrl) {
+<span class="fc" id="L87">        this.imageUrl = imageUrl;</span>
+<span class="fc" id="L88">    }</span>
+
+    public Long getOwnerId() {
+<span class="fc" id="L91">        return ownerId;</span>
+    }
+
+    public void setOwnerId(Long ownerId) {
+<span class="fc" id="L95">        this.ownerId = ownerId;</span>
+<span class="fc" id="L96">    }</span>
+
+    public boolean isBooked() {
+<span class="fc" id="L99">        return booked;</span>
+    }
+
+    public void setBooked(boolean booked) {
+<span class="fc" id="L103">        this.booked = booked;</span>
+<span class="fc" id="L104">    }</span>
+
+    public Long getCurrentBookingId() {
+<span class="fc" id="L107">        return currentBookingId;</span>
+    }
+
+    public void setCurrentBookingId(Long currentBookingId) {
+<span class="fc" id="L111">        this.currentBookingId = currentBookingId;</span>
+<span class="fc" id="L112">    }</span>
+
+    public Long getBookedByUserId() {
+<span class="fc" id="L115">        return bookedByUserId;</span>
+    }
+
+    public void setBookedByUserId(Long bookedByUserId) {
+<span class="fc" id="L119">        this.bookedByUserId = bookedByUserId;</span>
+<span class="fc" id="L120">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingConflictResponse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">booking-service</a> &gt; <a href="index.source.html" class="el_package">com.rentease.booking.dto</a> &gt; <span class="el_source">BookingConflictResponse.java</span></div><h1>BookingConflictResponse.java</h1><pre class="source lang-java linenums">package com.rentease.booking.dto;
+
+import java.time.LocalDate;
+
+public class BookingConflictResponse {
+
+    private Long propertyId;
+    private LocalDate date;
+    private boolean available;
+
+<span class="fc" id="L11">    public BookingConflictResponse() {</span>
+<span class="fc" id="L12">    }</span>
+
+    public Long getPropertyId() {
+<span class="fc" id="L15">        return propertyId;</span>
+    }
+
+    public void setPropertyId(Long propertyId) {
+<span class="fc" id="L19">        this.propertyId = propertyId;</span>
+<span class="fc" id="L20">    }</span>
+
+    public LocalDate getDate() {
+<span class="nc" id="L23">        return date;</span>
+    }
+
+    public void setDate(LocalDate date) {
+<span class="fc" id="L27">        this.date = date;</span>
+<span class="fc" id="L28">    }</span>
+
+    public boolean isAvailable() {
+<span class="fc" id="L31">        return available;</span>
+    }
+
+    public void setAvailable(boolean available) {
+<span class="fc" id="L35">        this.available = available;</span>
+<span class="fc" id="L36">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

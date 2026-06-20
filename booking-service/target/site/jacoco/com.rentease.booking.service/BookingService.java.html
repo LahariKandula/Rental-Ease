@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">booking-service</a> &gt; <a href="index.source.html" class="el_package">com.rentease.booking.service</a> &gt; <span class="el_source">BookingService.java</span></div><h1>BookingService.java</h1><pre class="source lang-java linenums">package com.rentease.booking.service;
+
+import com.rentease.booking.client.NotificationClient;
+import com.rentease.booking.client.PropertyClient;
+import com.rentease.booking.client.UserClient;
+import com.rentease.booking.dto.BookingCalendarResponse;
+import com.rentease.booking.dto.BookingConflictResponse;
+import com.rentease.booking.dto.BookingRequest;
+import com.rentease.booking.dto.BookingResponse;
+import com.rentease.booking.dto.NotificationRequest;
+import com.rentease.booking.dto.PropertyInfoResponse;
+import com.rentease.booking.entity.Booking;
+import com.rentease.booking.repository.BookingRepository;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+<span class="fc" id="L23">public class BookingService {</span>
+
+<span class="fc" id="L25">    private static final List&lt;String&gt; BLOCKING_STATUSES = List.of(&quot;PENDING&quot;, &quot;CONFIRMED&quot;, &quot;PROCESSING&quot;);</span>
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    @Autowired
+    private NotificationClient notificationClient;
+
+    @Autowired
+    private PropertyClient propertyClient;
+
+    @Autowired
+    private UserClient userClient;
+
+    @Autowired
+    private BookingStreamService bookingStreamService;
+
+    public BookingResponse create(BookingRequest request, String role, Long userId, String email) {
+<span class="fc" id="L43">        requireTenantOrAdmin(role);</span>
+<span class="fc" id="L44">        validateBookingRequest(request);</span>
+<span class="fc" id="L45">        PropertyInfoResponse property = resolveProperty(request);</span>
+<span class="fc" id="L46">        validateAvailability(property.getPropertyId(), request.getDate(), null);</span>
+
+<span class="fc" id="L48">        Booking booking = new Booking();</span>
+<span class="fc" id="L49">        booking.setUserId(resolveUserId(role, userId, request.getUserId()));</span>
+<span class="fc" id="L50">        booking.setOwnerId(property.getOwnerId());</span>
+<span class="fc" id="L51">        booking.setPropertyId(property.getPropertyId());</span>
+<span class="fc" id="L52">        booking.setPropertyTitle(property.getTitle());</span>
+<span class="fc" id="L53">        booking.setDate(request.getDate());</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        booking.setStatus(&quot;TENANT&quot;.equalsIgnoreCase(role) ? &quot;PENDING&quot; : normalizeStatus(request.getStatus()));</span>
+
+<span class="fc" id="L56">        Booking savedBooking = bookingRepository.save(booking);</span>
+<span class="fc" id="L57">        propertyClient.updateBookingStatus(savedBooking.getPropertyId(), true, savedBooking.getId(), savedBooking.getUserId());</span>
+<span class="fc" id="L58">        BookingResponse response = mapToResponse(savedBooking);</span>
+<span class="fc" id="L59">        sendBookingCreatedNotifications(savedBooking, email);</span>
+<span class="fc" id="L60">        bookingStreamService.publishUpdate(&quot;CREATED&quot;, response);</span>
+<span class="fc" id="L61">        return response;</span>
+    }
+
+    public List&lt;BookingResponse&gt; getAll(String role, Long userId, String status) {
+<span class="nc" id="L65">        requireAdmin(role);</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (userId != null) {</span>
+<span class="nc" id="L67">            return getByUserId(userId);</span>
+        }
+<span class="nc bnc" id="L69" title="All 4 branches missed.">        if (status != null &amp;&amp; !status.isBlank()) {</span>
+<span class="nc" id="L70">            List&lt;BookingResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">            for (Booking booking : bookingRepository.findByStatus(status.toUpperCase())) {</span>
+<span class="nc" id="L72">                responses.add(mapToResponse(booking));</span>
+<span class="nc" id="L73">            }</span>
+<span class="nc" id="L74">            return responses;</span>
+        }
+
+<span class="nc" id="L77">        List&lt;BookingResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        for (Booking booking : bookingRepository.findAll()) {</span>
+<span class="nc" id="L79">            responses.add(mapToResponse(booking));</span>
+<span class="nc" id="L80">        }</span>
+<span class="nc" id="L81">        return responses;</span>
+    }
+
+    public List&lt;BookingResponse&gt; getByUserId(Long userId) {
+<span class="nc" id="L85">        List&lt;BookingResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        for (Booking booking : bookingRepository.findByUserId(userId)) {</span>
+<span class="nc" id="L87">            responses.add(mapToResponse(booking));</span>
+<span class="nc" id="L88">        }</span>
+<span class="nc" id="L89">        return responses;</span>
+    }
+
+    public List&lt;BookingResponse&gt; getOwnerBookings(String role, Long ownerId) {
+<span class="fc" id="L93">        requireOwnerOrAdmin(role);</span>
+<span class="fc" id="L94">        List&lt;BookingResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        for (Booking booking : bookingRepository.findByOwnerId(ownerId)) {</span>
+<span class="fc" id="L96">            responses.add(mapToResponse(booking));</span>
+<span class="fc" id="L97">        }</span>
+<span class="fc" id="L98">        return responses;</span>
+    }
+
+    public BookingConflictResponse checkAvailability(Long propertyId, LocalDate date) {
+<span class="nc" id="L102">        BookingConflictResponse response = new BookingConflictResponse();</span>
+<span class="nc" id="L103">        response.setPropertyId(propertyId);</span>
+<span class="nc" id="L104">        response.setDate(date);</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        response.setAvailable(!bookingRepository.existsByPropertyIdAndDateAndStatusIn(propertyId, date, BLOCKING_STATUSES));</span>
+<span class="nc" id="L106">        return response;</span>
+    }
+
+    public List&lt;BookingCalendarResponse&gt; getCalendar(Long propertyId) {
+<span class="nc" id="L110">        List&lt;BookingCalendarResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">        for (Booking booking : bookingRepository.findByPropertyId(propertyId)) {</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">            if (BLOCKING_STATUSES.contains(booking.getStatus())) {</span>
+<span class="nc" id="L113">                BookingCalendarResponse response = new BookingCalendarResponse();</span>
+<span class="nc" id="L114">                response.setBookingId(booking.getId());</span>
+<span class="nc" id="L115">                response.setPropertyId(booking.getPropertyId());</span>
+<span class="nc" id="L116">                response.setDate(booking.getDate());</span>
+<span class="nc" id="L117">                response.setStatus(booking.getStatus());</span>
+<span class="nc" id="L118">                responses.add(response);</span>
+            }
+<span class="nc" id="L120">        }</span>
+<span class="nc" id="L121">        return responses;</span>
+    }
+
+    public BookingResponse getById(Long id, String role, Long userId) {
+<span class="nc" id="L125">        Booking booking = findBooking(id);</span>
+<span class="nc" id="L126">        ensureBookingAccess(booking, role, userId);</span>
+<span class="nc" id="L127">        return mapToResponse(booking);</span>
+    }
+
+    public BookingResponse getInternalById(Long id) {
+<span class="nc" id="L131">        return mapToResponse(findBooking(id));</span>
+    }
+
+    public BookingResponse update(Long id, BookingRequest request, String role, Long userId, String email) {
+<span class="nc" id="L135">        requireTenantOrAdmin(role);</span>
+<span class="nc" id="L136">        Booking booking = findBooking(id);</span>
+<span class="nc" id="L137">        ensureBookingAccess(booking, role, userId);</span>
+<span class="nc" id="L138">        validateBookingRequest(request);</span>
+<span class="nc" id="L139">        PropertyInfoResponse property = resolveProperty(request);</span>
+<span class="nc" id="L140">        validateAvailability(property.getPropertyId(), request.getDate(), id);</span>
+<span class="nc" id="L141">        Long previousPropertyId = booking.getPropertyId();</span>
+
+<span class="nc" id="L143">        booking.setUserId(resolveUserId(role, userId, request.getUserId()));</span>
+<span class="nc" id="L144">        booking.setOwnerId(property.getOwnerId());</span>
+<span class="nc" id="L145">        booking.setPropertyId(property.getPropertyId());</span>
+<span class="nc" id="L146">        booking.setPropertyTitle(property.getTitle());</span>
+<span class="nc" id="L147">        booking.setDate(request.getDate());</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        if (&quot;ADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="nc" id="L149">            booking.setStatus(normalizeStatus(request.getStatus()));</span>
+        }
+
+<span class="nc" id="L152">        Booking savedBooking = bookingRepository.save(booking);</span>
+<span class="nc bnc" id="L153" title="All 4 branches missed.">        if (previousPropertyId != null &amp;&amp; !previousPropertyId.equals(savedBooking.getPropertyId())) {</span>
+<span class="nc" id="L154">            refreshPropertyBookingStatus(previousPropertyId);</span>
+        }
+<span class="nc" id="L156">        refreshPropertyBookingStatus(savedBooking.getPropertyId());</span>
+<span class="nc" id="L157">        BookingResponse response = mapToResponse(savedBooking);</span>
+<span class="nc" id="L158">        sendNotification(&quot;BOOKING_UPDATED&quot;, savedBooking, email);</span>
+<span class="nc" id="L159">        bookingStreamService.publishUpdate(&quot;UPDATED&quot;, response);</span>
+<span class="nc" id="L160">        return response;</span>
+    }
+
+    public BookingResponse updateStatus(Long id, String status, String role, Long userId, String email) {
+<span class="fc" id="L164">        requireOwnerOrAdmin(role);</span>
+<span class="fc" id="L165">        Booking booking = findBooking(id);</span>
+<span class="nc" id="L166">        ensureBookingAccess(booking, role, userId);</span>
+<span class="nc" id="L167">        booking.setStatus(normalizeStatus(status));</span>
+<span class="nc" id="L168">        Booking savedBooking = bookingRepository.save(booking);</span>
+<span class="nc" id="L169">        refreshPropertyBookingStatus(savedBooking.getPropertyId());</span>
+<span class="nc" id="L170">        BookingResponse response = mapToResponse(savedBooking);</span>
+<span class="nc" id="L171">        sendNotification(&quot;BOOKING_STATUS_CHANGED&quot;, savedBooking, email);</span>
+<span class="nc" id="L172">        bookingStreamService.publishUpdate(&quot;STATUS_CHANGED&quot;, response);</span>
+<span class="nc" id="L173">        return response;</span>
+    }
+
+    public void delete(Long id, String role, Long userId) {
+<span class="nc" id="L177">        requireTenantOrAdmin(role);</span>
+<span class="nc" id="L178">        Booking booking = findBooking(id);</span>
+<span class="nc" id="L179">        ensureBookingAccess(booking, role, userId);</span>
+<span class="nc" id="L180">        BookingResponse response = mapToResponse(booking);</span>
+<span class="nc" id="L181">        bookingRepository.delete(booking);</span>
+<span class="nc" id="L182">        refreshPropertyBookingStatus(booking.getPropertyId());</span>
+<span class="nc" id="L183">        bookingStreamService.publishUpdate(&quot;DELETED&quot;, response);</span>
+<span class="nc" id="L184">    }</span>
+
+    private void validateAvailability(Long propertyId, LocalDate date, Long currentBookingId) {
+<span class="fc bfc" id="L187" title="All 2 branches covered.">        for (Booking existing : bookingRepository.findByPropertyId(propertyId)) {</span>
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">            if (existing.getDate().equals(date)</span>
+<span class="pc bpc" id="L189" title="2 of 4 branches missed.">                    &amp;&amp; BLOCKING_STATUSES.contains(existing.getStatus())</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                    &amp;&amp; (currentBookingId == null || !existing.getId().equals(currentBookingId))) {</span>
+<span class="fc" id="L191">                throw new ResponseStatusException(HttpStatus.CONFLICT,</span>
+                        &quot;Property is already booked for the selected date&quot;);
+            }
+<span class="nc" id="L194">        }</span>
+<span class="fc" id="L195">    }</span>
+
+    private void requireAdmin(String role) {
+<span class="nc bnc" id="L198" title="All 2 branches missed.">        if (!&quot;ADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="nc" id="L199">            throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;Admin access required&quot;);</span>
+        }
+<span class="nc" id="L201">    }</span>
+
+    private void requireTenantOrAdmin(String role) {
+<span class="pc bpc" id="L204" title="3 of 4 branches missed.">        if (!&quot;TENANT&quot;.equalsIgnoreCase(role) &amp;&amp; !&quot;ADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="nc" id="L205">            throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;Tenant or admin access required&quot;);</span>
+        }
+<span class="fc" id="L207">    }</span>
+
+    private void requireOwnerOrAdmin(String role) {
+<span class="pc bpc" id="L210" title="3 of 4 branches missed.">        if (!&quot;OWNER&quot;.equalsIgnoreCase(role) &amp;&amp; !&quot;ADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="nc" id="L211">            throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;Owner or admin access required&quot;);</span>
+        }
+<span class="fc" id="L213">    }</span>
+
+    private Long resolveUserId(String role, Long userId, Long requestedUserId) {
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">        if (&quot;TENANT&quot;.equalsIgnoreCase(role)) {</span>
+<span class="fc" id="L217">            return userId;</span>
+        }
+<span class="nc bnc" id="L219" title="All 2 branches missed.">        return requestedUserId != null ? requestedUserId : userId;</span>
+    }
+
+    private void ensureBookingAccess(Booking booking, String role, Long userId) {
+<span class="pc bpc" id="L223" title="1 of 2 branches missed.">        if (&quot;ADMIN&quot;.equalsIgnoreCase(role)) {</span>
+<span class="nc" id="L224">            return;</span>
+        }
+<span class="pc bpc" id="L226" title="1 of 2 branches missed.">        if (&quot;OWNER&quot;.equalsIgnoreCase(role)) {</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">            if (!booking.getOwnerId().equals(userId)) {</span>
+<span class="fc" id="L228">                throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;You can access only bookings for your properties&quot;);</span>
+            }
+<span class="nc" id="L230">            return;</span>
+        }
+<span class="nc bnc" id="L232" title="All 2 branches missed.">        if (!booking.getUserId().equals(userId)) {</span>
+<span class="nc" id="L233">            throw new ResponseStatusException(HttpStatus.FORBIDDEN, &quot;You can access only your own bookings&quot;);</span>
+        }
+<span class="nc" id="L235">    }</span>
+
+    private Booking findBooking(Long id) {
+<span class="fc" id="L238">        return bookingRepository.findById(id)</span>
+<span class="pc" id="L239">                .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND, &quot;Booking not found&quot;));</span>
+    }
+
+    private String normalizeStatus(String status) {
+<span class="nc bnc" id="L243" title="All 4 branches missed.">        return status == null || status.isBlank() ? &quot;PENDING&quot; : status.toUpperCase();</span>
+    }
+
+    private BookingResponse mapToResponse(Booking booking) {
+<span class="fc" id="L247">        BookingResponse response = new BookingResponse();</span>
+<span class="fc" id="L248">        response.setId(booking.getId());</span>
+<span class="fc" id="L249">        response.setUserId(booking.getUserId());</span>
+<span class="fc" id="L250">        response.setOwnerId(booking.getOwnerId());</span>
+<span class="fc" id="L251">        response.setPropertyId(booking.getPropertyId());</span>
+<span class="fc" id="L252">        response.setPropertyTitle(booking.getPropertyTitle());</span>
+<span class="fc" id="L253">        response.setDate(booking.getDate());</span>
+<span class="fc" id="L254">        response.setStatus(booking.getStatus());</span>
+<span class="fc" id="L255">        return response;</span>
+    }
+
+    private void sendNotification(String type, Booking booking, String email) {
+<span class="nc" id="L259">        NotificationRequest request = new NotificationRequest();</span>
+<span class="nc" id="L260">        request.setType(type);</span>
+<span class="nc" id="L261">        request.setRecipient(email);</span>
+<span class="nc" id="L262">        request.setMessage(&quot;Booking &quot; + booking.getId() + &quot; for &quot; + booking.getPropertyTitle()</span>
+<span class="nc" id="L263">                + &quot; on &quot; + booking.getDate() + &quot; is &quot; + booking.getStatus() + &quot;.&quot;);</span>
+<span class="nc" id="L264">        notificationClient.sendNotification(request);</span>
+<span class="nc" id="L265">    }</span>
+
+    private void sendBookingCreatedNotifications(Booking booking, String tenantEmail) {
+<span class="pc bpc" id="L268" title="2 of 4 branches missed.">        if (tenantEmail != null &amp;&amp; !tenantEmail.isBlank()) {</span>
+<span class="fc" id="L269">            NotificationRequest tenantRequest = new NotificationRequest();</span>
+<span class="fc" id="L270">            tenantRequest.setType(&quot;BOOKING_CREATED&quot;);</span>
+<span class="fc" id="L271">            tenantRequest.setRecipient(tenantEmail);</span>
+<span class="fc" id="L272">            tenantRequest.setMessage(&quot;Your booking request was created. Property: &quot; + booking.getPropertyTitle()</span>
+<span class="fc" id="L273">                    + &quot;. Date: &quot; + booking.getDate()</span>
+<span class="fc" id="L274">                    + &quot;. Booking ID: &quot; + booking.getId()</span>
+<span class="fc" id="L275">                    + &quot;. Status: &quot; + booking.getStatus() + &quot;.&quot;);</span>
+<span class="fc" id="L276">            notificationClient.sendNotification(tenantRequest);</span>
+        }
+
+<span class="fc" id="L279">        userClient.getUser(booking.getOwnerId()).ifPresent(owner -&gt; {</span>
+<span class="nc" id="L280">            NotificationRequest ownerRequest = new NotificationRequest();</span>
+<span class="nc" id="L281">            ownerRequest.setType(&quot;BOOKING_RECEIVED&quot;);</span>
+<span class="nc" id="L282">            ownerRequest.setRecipient(owner.getEmail());</span>
+<span class="nc" id="L283">            ownerRequest.setMessage(&quot;You received a new booking request. Property: &quot; + booking.getPropertyTitle()</span>
+<span class="nc" id="L284">                    + &quot;. Date: &quot; + booking.getDate()</span>
+<span class="nc" id="L285">                    + &quot;. Booking ID: &quot; + booking.getId()</span>
+<span class="nc" id="L286">                    + &quot;. Status: &quot; + booking.getStatus() + &quot;.&quot;);</span>
+<span class="nc" id="L287">            notificationClient.sendNotification(ownerRequest);</span>
+<span class="nc" id="L288">        });</span>
+<span class="fc" id="L289">    }</span>
+
+    private void validateBookingRequest(BookingRequest request) {
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">        if (request.getDate() == null) {</span>
+<span class="nc" id="L293">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Booking date is required&quot;);</span>
+        }
+<span class="fc bfc" id="L295" title="All 2 branches covered.">        if (request.getPropertyId() == null</span>
+<span class="pc bpc" id="L296" title="2 of 4 branches missed.">                &amp;&amp; (request.getPropertyName() == null || request.getPropertyName().isBlank())) {</span>
+<span class="nc" id="L297">            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, &quot;Property id or property name is required&quot;);</span>
+        }
+<span class="fc" id="L299">    }</span>
+
+    private PropertyInfoResponse resolveProperty(BookingRequest request) {
+<span class="fc bfc" id="L302" title="All 2 branches covered.">        if (request.getPropertyId() != null) {</span>
+<span class="fc" id="L303">            return propertyClient.getProperty(request.getPropertyId());</span>
+        }
+<span class="fc" id="L305">        return propertyClient.getPropertyByTitle(request.getPropertyName().trim());</span>
+    }
+
+    private void refreshPropertyBookingStatus(Long propertyId) {
+<span class="nc" id="L309">        Booking blockedBooking = null;</span>
+<span class="nc bnc" id="L310" title="All 2 branches missed.">        for (Booking existing : bookingRepository.findByPropertyId(propertyId)) {</span>
+<span class="nc bnc" id="L311" title="All 2 branches missed.">            if (BLOCKING_STATUSES.contains(existing.getStatus())) {</span>
+<span class="nc" id="L312">                blockedBooking = existing;</span>
+<span class="nc" id="L313">                break;</span>
+            }
+<span class="nc" id="L315">        }</span>
+
+<span class="nc bnc" id="L317" title="All 2 branches missed.">        boolean blocked = blockedBooking != null;</span>
+<span class="nc" id="L318">        propertyClient.updateBookingStatus(</span>
+                propertyId,
+                blocked,
+<span class="nc bnc" id="L321" title="All 2 branches missed.">                blocked ? blockedBooking.getId() : null,</span>
+<span class="nc bnc" id="L322" title="All 2 branches missed.">                blocked ? blockedBooking.getUserId() : null);</span>
+<span class="nc" id="L323">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

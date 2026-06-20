@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+user-service,com.rentease.user,UserServiceApplication,8,0,0,0,3,0,2,0,2,0
+user-service,com.rentease.user.entity,UserProfile,0,46,0,0,0,20,0,10,0,10
+user-service,com.rentease.user.dto,UserResponse,15,31,0,0,6,14,1,9,1,9
+user-service,com.rentease.user.dto,UserRequest,0,24,0,0,0,11,0,7,0,7
+user-service,com.rentease.user.dto,UserSyncRequest,0,24,0,0,0,11,0,7,0,7
+user-service,com.rentease.user.dto,UserSelfUpdateRequest,0,10,0,0,0,5,0,3,0,3
+user-service,com.rentease.user.service,UserService,111,154,3,5,22,36,12,11,10,9
+user-service,com.rentease.user.controller,UserController,29,38,0,0,5,7,4,6,4,6

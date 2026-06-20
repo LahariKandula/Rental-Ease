@@ -1,0 +1,2 @@
+com\rentease\payment\config\SchedulingConfig.class
+com\rentease\payment\service\PaymentReminderScheduler.class

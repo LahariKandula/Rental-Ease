@@ -1,0 +1,5 @@
+com\rentease\auth\dto\ForgotPasswordRequest.class
+com\rentease\auth\dto\VerifyResetCodeRequest.class
+com\rentease\auth\dto\ResetPasswordRequest.class
+com\rentease\auth\dto\NotificationRequest.class
+com\rentease\auth\client\NotificationClient.class

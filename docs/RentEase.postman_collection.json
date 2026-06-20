@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "RentEase Enterprise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register Tenant",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tenant User\",\n  \"email\": \"tenant@rentease.com\",\n  \"password\": \"password123\",\n  \"role\": \"TENANT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"tenant@rentease.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Properties - Search Available",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/properties?booked=false&location=Bangalore"
+      }
+    },
+    {
+      "name": "Bookings - Create Stay Range",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"propertyId\": 1,\n  \"startDate\": \"2026-05-08\",\n  \"endDate\": \"2026-05-15\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Payments - Create Real-Time Gateway Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": 1,\n  \"amount\": 25000,\n  \"currency\": \"INR\",\n  \"paymentMethod\": \"PAYMENT_GATEWAY\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Notifications - My Alerts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/notifications/my"
+      }
+    },
+    {
+      "name": "AI Chatbot - Ask",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/notifications/chatbot",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"How do I book a property?\",\n  \"context\": \"TENANT:overview\"\n}"
+        }
+      }
+    }
+  ]
+}
